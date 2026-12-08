@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Ophthalmic surgical suite",
+    "slug": "ophthalmic-surgical-suite",
+    "description": "Operation theatre for eye surgery.",
+    "icon": "ScanEye",
+    "department": "eye"
+  },
+  {
+    "title": "Labour and delivery room",
+    "slug": "labour-delivery-room",
+    "description": "On site at our hospital.",
+    "icon": "Baby",
+    "department": "maternity"
+  },
+  {
+    "title": "Recuperation room",
+    "slug": "recuperation-room",
+    "description": "Postnatal room for care after delivery.",
+    "icon": "BedDouble",
+    "department": "maternity"
+  },
+  {
+    "title": "Eye diagnostics",
+    "slug": "eye-diagnostics",
+    "description": "OCT, fundus photography, visual fields and eye pressure (IOP) measurement.",
+    "icon": "Microscope",
+    "department": "eye"
+  }
+]

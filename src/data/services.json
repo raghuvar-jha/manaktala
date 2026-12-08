@@ -1,0 +1,186 @@
+[
+  {
+    "department": "eye",
+    "slug": "cataract-surgery",
+    "title": "Cataract Surgery",
+    "icon": "ScanEye",
+    "shortDescription": "MICS, phacoemulsification and MSICS, including no-injection cataract surgery.",
+    "details": [
+      "MICS",
+      "Phacoemulsification",
+      "MSICS",
+      "No-injection cataract surgery"
+    ],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "cornea-clinic",
+    "title": "Cornea Clinic",
+    "icon": "CircleDot",
+    "shortDescription": "Corneal transplantation and treatment of corneal infections, ulcers and diseases.",
+    "details": [
+      "Corneal transplantation (PK, DSEK, DMEK, DALK)",
+      "Corneal infections and ulcers",
+      "Corneal diseases"
+    ],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "lasik-refractive",
+    "title": "Contoura LASIK & Glass Removal",
+    "icon": "Glasses",
+    "shortDescription": "Spectacle removal surgery and phakic IOLs.",
+    "details": ["Spectacle removal surgery", "Phakic IOL (ICL, IPCL)"],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "keratoconus",
+    "title": "Keratoconus Management",
+    "icon": "Eye",
+    "shortDescription": "Collagen cross-linking, laser-based cross-linking and contact lenses.",
+    "details": [
+      "Collagen cross-linking",
+      "Laser-based cross-linking (TCAT, TREK)",
+      "Contact lenses"
+    ],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "diabetic-retinopathy",
+    "title": "Diabetic Retinopathy",
+    "icon": "Droplets",
+    "shortDescription": "Retina examination, OCT, fundus photography and intravitreal injections.",
+    "details": [
+      "Retina examination",
+      "OCT",
+      "Fundus photo",
+      "Intravitreal injections"
+    ],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "glaucoma",
+    "title": "Glaucoma Clinic",
+    "icon": "Gauge",
+    "shortDescription": "Glaucoma evaluation and management.",
+    "details": [
+      "Evaluation and management",
+      "Intraocular pressure",
+      "Visual fields",
+      "OCT",
+      "Fundus photo"
+    ],
+    "featured": true
+  },
+  {
+    "department": "eye",
+    "slug": "dry-eye",
+    "title": "Dry Eye Clinic",
+    "icon": "Droplet",
+    "shortDescription": "Complete evaluation and management of dry eye disorders.",
+    "details": [
+      "Complete evaluation of dry eye disorders",
+      "Management of dry eye disorders"
+    ]
+  },
+  {
+    "department": "eye",
+    "slug": "oculoplasty",
+    "title": "Oculoplasty",
+    "icon": "Eye",
+    "shortDescription": "DCR, entropion management and punctal plugs.",
+    "details": ["DCR", "Entropion management", "Punctal plugs"]
+  },
+  {
+    "department": "eye",
+    "slug": "squint",
+    "title": "Squint",
+    "icon": "Eye",
+    "shortDescription": "Squint care at our eye department.",
+    "details": [],
+    "needsReview": true
+  },
+  {
+    "department": "eye",
+    "slug": "refraction",
+    "title": "Refraction / Eye Check-up",
+    "icon": "Glasses",
+    "shortDescription": "Refraction and eye check-ups.",
+    "details": [],
+    "needsReview": true
+  },
+  {
+    "department": "maternity",
+    "slug": "prenatal-care",
+    "title": "Prenatal Care",
+    "icon": "HeartPulse",
+    "shortDescription": "Care from conception through pregnancy.",
+    "details": ["Care from conception through pregnancy"],
+    "featured": true
+  },
+  {
+    "department": "maternity",
+    "slug": "delivery",
+    "title": "Delivery",
+    "icon": "Baby",
+    "shortDescription": "Labour and delivery room on site.",
+    "details": ["Labour and delivery room on site"],
+    "featured": true
+  },
+  {
+    "department": "maternity",
+    "slug": "postnatal-care",
+    "title": "Postnatal Care",
+    "icon": "HandHeart",
+    "shortDescription": "Care after delivery, with a recuperation room.",
+    "details": ["Care after delivery", "Recuperation room"],
+    "featured": true
+  },
+  {
+    "department": "maternity",
+    "slug": "gynaecology",
+    "title": "Gynaecology",
+    "icon": "Flower2",
+    "shortDescription": "Pelvic exams, pap smears, and tests and treatment for vaginal infections.",
+    "details": [
+      "Pelvic exams",
+      "Pap smears",
+      "Tests and treatment for vaginal infections"
+    ],
+    "featured": true
+  },
+  {
+    "department": "maternity",
+    "slug": "cancer-screening",
+    "title": "Cancer Screening",
+    "icon": "Microscope",
+    "shortDescription": "Cancer screening as part of our gynaecology tests.",
+    "details": ["Cancer screening"],
+    "featured": true
+  },
+  {
+    "department": "maternity",
+    "slug": "ivf-fertility",
+    "title": "IVF & Fertility",
+    "icon": "Sparkles",
+    "shortDescription": "IVF and fertility care.",
+    "details": [],
+    "needsReview": true,
+    "isPublished": false
+  },
+  {
+    "department": "maternity",
+    "slug": "neonatology",
+    "title": "Neonatology & Paediatrics",
+    "icon": "Baby",
+    "shortDescription": "Neonatology and paediatrics.",
+    "details": [],
+    "needsReview": true,
+    "isPublished": false
+  }
+]

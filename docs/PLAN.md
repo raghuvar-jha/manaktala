@@ -1,0 +1,74 @@
+# PLAN.md — Build Plan
+
+Tick boxes as you go. Each phase ends deployable. Build and check every UI task at 375px first.
+
+## Phase 0 — Setup (Day 1)
+- [x] Next.js app (TS strict, App Router, Tailwind v4, ESLint, `src/`, `@/*`)
+- [x] Deps: `mongoose zod react-hook-form @hookform/resolvers gsap @gsap/react lucide-react clsx tailwind-merge next-auth bcryptjs resend`
+- [x] Dev deps: `vitest tsx prettier prettier-plugin-tailwindcss`
+- [x] Scripts: `typecheck`, `test`, `seed`
+- [ ] MongoDB Atlas + `.env.local`; GitHub + Vercel previews
+- [ ] Open the old inner pages (/team/, /about-us/, /maternity, /awards/, /faqs-feedback/, /happy-patients/) in a browser and copy any extra facts into `docs/CONTENT.md`
+- [ ] Send the hospital the "Assets needed" list (CONTENT.md §12) and the open questions below
+
+## Phase 1 — Design system & layout (Days 2–3)
+- [x] Tokens, fonts (DESIGN.md §2–4)
+- [x] UI primitives + department accent prop (DESIGN.md §5)
+- [x] TopBar, Header, MobileNav, Footer, MobileCtaBar
+- [x] `/dev/ui` playground
+- [x] GSAP helpers: Reveal, CountUp
+
+## Phase 2 — Data (Days 4–5)
+- [x] Models + Zod schemas (SPEC.md §4)
+- [x] Seed JSON from CONTENT.md: departments, 17 services, 4 doctors, facilities, 2 awards, settings (no testimonials, no invented FAQs)
+- [ ] `scripts/seed.ts` (idempotent), `lib/queries.ts`
+
+## Phase 3 — Home page (Days 6–8)
+- [x] HospitalIllustration (port SVG) + floating cards + hero
+- [x] BookingBar (static shell)
+- [x] Quick actions, Departments, Stats band
+- [x] Doctors grid / carousel
+- [x] Why Manaktala (collage + features)
+- [x] Awards + feedback card
+- [x] Visit us (map embed lazy-loaded), CTA band
+- [ ] Motion; compare with `home-full.jpg` at all widths
+
+## Phase 4 — Appointments (Days 9–10)
+- [ ] AppointmentForm variants: bar, sheet (mobile), page
+- [ ] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
+- [ ] Success/error states, analytics
+- [ ] Pre-fill from doctor / service / department links
+
+## Phase 5 — Inner pages (Days 11–14)
+- [ ] `/eye-care`, `/maternity` department pages
+- [ ] `/eye-care/[slug]`, `/maternity/[slug]` service pages
+- [ ] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
+- [ ] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
+- [ ] `/privacy-policy`, `/disclaimer`, not-found, error
+
+## Phase 6 — Admin (Days 15–17)
+- [ ] Auth + guard + admin seed
+- [ ] Appointments (department filter, mobile cards), Feedback inbox
+- [ ] (Stretch) content CRUD
+
+## Phase 7 — SEO, QA, launch (Days 18–20)
+- [ ] Metadata, JSON-LD (Hospital, Physician, MedicalProcedure, FAQPage), sitemap, robots, OG
+- [ ] 301 map; check Search Console for other old URLs
+- [ ] Mobile performance budget; Lighthouse
+- [ ] Accessibility pass
+- [ ] Security headers, rate limits, no PII in logs
+- [ ] Hospital sign-off on content, privacy policy, claims
+- [ ] Domain, analytics, Search Console, Google Business Profile updated with the same NAP
+
+## Open questions for the hospital
+1. Official name: "Eye & Maternity **Home**" or "**Hospital**"?
+2. Primary email: info@manaktalahospital.in or manaktalahospital@gmail.com?
+3. Address to show: 110 Arya Nagar, Kanker Khera, or Tulsi Colony, Arya Nagar (or both as address + landmark)?
+4. Is +91 94560 40399 on WhatsApp?
+5. 24×7 maternity / emergency cover? (Only shown if confirmed.)
+6. Qualifications and photos for all four doctors?
+7. IVF, neonatology, paediatrics: in-house or visiting/referral?
+8. Delivery: normal and C-section both offered?
+9. Hospital-wide numbers they'd like shown?
+10. Do they have their own social pages, or should we use Dr. Karan's?
+11. Should appointments go to one inbox or one per department?

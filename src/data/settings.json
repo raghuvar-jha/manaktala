@@ -1,0 +1,42 @@
+{
+  "phone": "+91 94560 40399",
+  "address": {
+    "street": "110 Arya Nagar, Kanker Khera",
+    "city": "Meerut",
+    "state": "Uttar Pradesh",
+    "pincode": "250001"
+  },
+  "opdHours": [
+    {
+      "days": "Mon–Fri",
+      "open": "09:00",
+      "close": "17:00"
+    },
+    {
+      "days": "Sat",
+      "open": "10:00",
+      "close": "17:00"
+    }
+  ],
+  "stats": [
+    {
+      "value": 2000,
+      "from": 1980,
+      "label": "Year established"
+    },
+    {
+      "value": 25,
+      "suffix": "+",
+      "label": "Years of service"
+    },
+    {
+      "value": 4,
+      "label": "Specialist doctors"
+    },
+    {
+      "value": 14,
+      "suffix": "+",
+      "label": "Eye & maternity services"
+    }
+  ]
+}

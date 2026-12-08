@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "dr-anil-manaktala",
+    "name": "Dr. Anil Manaktala",
+    "department": "eye",
+    "role": "Founder",
+    "qualifications": [],
+    "anchorId": "Dr-Anil"
+  },
+  {
+    "slug": "dr-neelam-manaktala",
+    "name": "Dr. Neelam Manaktala",
+    "department": "maternity",
+    "role": "Co-founder",
+    "qualifications": [],
+    "anchorId": "Dr-Neelam"
+  },
+  {
+    "slug": "dr-karan-bhatia",
+    "name": "Dr. Karan Bhatia",
+    "department": "eye",
+    "role": "Senior eye surgeon",
+    "shortBio": "Specialises in premium cataract surgery, corneal diseases and corneal transplantation.",
+    "qualifications": [],
+    "experienceYears": 15,
+    "specialities": [
+      "Premium cataract surgery",
+      "Corneal diseases",
+      "Corneal transplantation"
+    ],
+    "stats": [
+      {
+        "label": "Years' experience",
+        "value": "15+"
+      },
+      {
+        "label": "Eye surgeries",
+        "value": "45,000+"
+      },
+      {
+        "label": "Cataract surgeries",
+        "value": "30,000+"
+      },
+      {
+        "label": "Corneal transplants",
+        "value": "1,500+"
+      }
+    ],
+    "externalUrl": "https://drkaranbhatia.com",
+    "anchorId": "Dr-Karan"
+  },
+  {
+    "slug": "dr-ruchita-manaktala-bhatia",
+    "name": "Dr. Ruchita Manaktala Bhatia",
+    "department": "eye",
+    "role": "Ophthalmologist",
+    "qualifications": [],
+    "anchorId": "Dr-Ruchita"
+  }
+]

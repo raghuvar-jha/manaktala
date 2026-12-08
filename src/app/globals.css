@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens (docs/DESIGN.md §2–4). Tailwind's default colours, radii and
+ * shadows are cleared so only these exist. When adding a text, radius or shadow
+ * token, also add it to src/lib/cn.ts.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy-900: #0a2540;
+  --color-navy-700: #123a63;
+  --color-blue-700: #0f4fb0; /* CTA gradient end */
+  --color-blue-600: #155bc0;
+  --color-blue-500: #1d6fe0;
+  --color-blue-300: #70a9ff; /* on navy, light photo tile */
+  --color-blue-100: #d6e6ff;
+  --color-blue-50: #eaf2ff;
+  --color-sky: #f5f9ff;
+  --color-rose-600: #b93a5a; /* hover, small text on rose-50 (AA) */
+  --color-rose-500: #e2557a;
+  --color-rose-300: #f28aa5; /* photo tile gradient */
+  --color-rose-100: #f8d3dd;
+  --color-rose-50: #fdebf0;
+  --color-green: #16a34a;
+  --color-award: #c98a00;
+  --color-award-bg: #fff7e0;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #e3eaf3;
+
+  --radius-*: initial;
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-tile: 14px;
+  --radius-card: 18px;
+  --radius-booking: 22px;
+  --radius-panel: 26px;
+  --radius-band: 28px;
+  --radius-hero: 32px;
+
+  --shadow-*: initial;
+  --shadow-card:
+    0 1px 2px rgb(10 37 64 / 0.04), 0 8px 24px rgb(10 37 64 / 0.06);
+  --shadow-float: 0 20px 50px rgb(10 37 64 / 0.14);
+  --shadow-blue-btn: 0 8px 20px rgb(29 111 224 / 0.3);
+  --shadow-rose-btn: 0 8px 20px rgb(226 85 122 / 0.3);
+
+  /* Mobile type scale; desktop sizes are set at lg below. */
+  --text-display: 2.375rem; /* 38px */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+  --text-h2: 1.75rem; /* 28px */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 800;
+  --text-h3: 1.25rem; /* 20px */
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 700;
+  --text-card-title: 1.0625rem; /* 17px */
+  --text-card-title--line-height: 1.35;
+  --text-card-title--font-weight: 700;
+  --text-stat: 2rem; /* 32px */
+  --text-stat--line-height: 1.1;
+  --text-stat--font-weight: 800;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.6;
+  --text-label: 0.78125rem; /* 12.5px; pair with `uppercase` */
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Colours used only by the hero illustration. Static: SVG gradients read them. */
+@theme static {
+  --color-scene-sky-top: #4b8df0;
+  --color-scene-sky-bottom: #bcd7fd;
+  --color-scene-wall-shade: #e6edf6;
+  --color-scene-glass-light: #c9dfff;
+  --color-scene-glass-dark: #6a9ae8;
+  --color-scene-window-light: #9ec1f9;
+  --color-scene-window-dark: #5a8ad8;
+  --color-scene-leaf: #4e9a6b;
+  --color-scene-leaf-light: #5caf79;
+  --color-scene-trunk: #3f6c4f;
+  --color-scene-pavement: #c6d5e7;
+  --color-scene-road: #e7eef8;
+  --color-scene-path: #d5e2f2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(6px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer theme {
+  /* 64rem = lg */
+  @media (width >= 64rem) {
+    :root {
+      --text-display: 3.625rem; /* 58px */
+      --text-display--line-height: 1.07;
+      --text-h2: 2.625rem; /* 42px */
+      --text-h3: 1.75rem; /* 28px */
+      --text-card-title: 1.125rem; /* 18px */
+      --text-stat: 2.75rem; /* 44px */
+    }
+  }
+}
+
+@layer base {
+  /* Keep anchors and focused elements clear of the sticky header and CTA bar. */
+  html {
+    @apply scroll-pt-20 scroll-pb-20 md:scroll-pb-0 lg:scroll-pt-28;
+  }
+
+  /* No page scroll behind an open drawer */
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-white font-sans text-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance text-navy-900;
+  }
+
+  h1,
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-card-title;
+  }
+
+  /* On blue or navy backgrounds, set [--focus-ring:var(--color-white)]. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-blue-500));
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Hide the hero before the first paint, so its GSAP intro doesn't flash. Without
+ * JS, or with reduced motion, this never applies. If the JS hasn't started after
+ * 1.5s, the animation shows everything and HeroIntro skips the intro.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero] {
+    opacity: 0;
+    animation: hero-fallback 0.3s 1.5s forwards;
+  }
+
+  /* HeroIntro has taken over. */
+  [data-hero][style*="opacity"] {
+    animation: none;
+  }
+}
+
+@keyframes hero-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 1280px of content plus the side padding */
+@utility container-page {
+  @apply mx-auto w-full max-w-[84rem];
+  /* max() clears a landscape notch */
+  --gutter: --spacing(5);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+
+  @variant md {
+    --gutter: --spacing(8);
+  }
+}
+
+@utility section-y {
+  @apply py-14 md:py-24;
 }

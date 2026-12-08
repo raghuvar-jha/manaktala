@@ -1,0 +1,22 @@
+[
+  {
+    "key": "eye",
+    "name": "Ophthalmology",
+    "slug": "eye-care",
+    "shortName": "Eye Care",
+    "intro": "Eye care from check-ups to cataract, cornea, LASIK, retina and glaucoma treatment.",
+    "accent": "blue",
+    "icon": "Eye",
+    "leadDoctor": "dr-anil-manaktala"
+  },
+  {
+    "key": "maternity",
+    "name": "Obstetrics & Gynaecology",
+    "slug": "maternity",
+    "shortName": "Maternity",
+    "intro": "Care through pregnancy, delivery and after birth, along with gynaecology.",
+    "accent": "rose",
+    "icon": "Baby",
+    "leadDoctor": "dr-neelam-manaktala"
+  }
+]
