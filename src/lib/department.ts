@@ -16,6 +16,9 @@ export const accents = {
     photo: "from-blue-50 to-blue-100",
     facility: "from-blue-500 to-navy-900",
     facilityLight: "from-blue-300 to-blue-600",
+    choice: "has-checked:border-blue-500 has-checked:bg-blue-50",
+    band: "from-blue-500 to-blue-700",
+    bandButton: "",
   },
   maternity: {
     button: "maternity",
@@ -29,5 +32,9 @@ export const accents = {
     photo: "from-rose-50 to-rose-100",
     facility: "from-rose-300 to-rose-600",
     facilityLight: "from-rose-500 to-rose-600",
+    choice: "has-checked:border-rose-500 has-checked:bg-rose-50",
+    // rose-600, not 500: white text on rose-500 fails AA contrast.
+    band: "from-rose-600 to-navy-700",
+    bandButton: "text-rose-600 hover:bg-rose-50 hover:text-rose-600",
   },
 } as const;

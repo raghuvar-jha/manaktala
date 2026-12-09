@@ -1,7 +1,19 @@
-export default function EyeServicePage() {
-  return (
-    <div className="container-page section-y">
-      <h1>Eye Care Service</h1>
-    </div>
-  );
+import {
+  ServicePage,
+  serviceMetadata,
+  serviceParams,
+} from "@/components/pages/ServicePage";
+
+export const generateStaticParams = () => serviceParams("eye");
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/eye-care/[slug]">) {
+  return serviceMetadata("eye", (await params).slug);
+}
+
+export default async function EyeCareServicePage({
+  params,
+}: PageProps<"/eye-care/[slug]">) {
+  return <ServicePage department="eye" slug={(await params).slug} />;
 }

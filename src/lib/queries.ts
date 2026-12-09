@@ -4,6 +4,7 @@ import { z } from "zod";
 import { seedData } from "@/data";
 import { connectDb } from "@/lib/db";
 import type { Department as DepartmentKey } from "@/lib/department";
+import type { BookingOptions } from "@/lib/prefill";
 import {
   awardSchema,
   departmentSchema,
@@ -43,6 +44,12 @@ import {
  */
 
 const usesDb = () => Boolean(process.env.MONGODB_URI);
+
+/**
+ * Copy marked needsReview is served only in development, where pages label it
+ * as a draft. Production builds (previews included) never see it.
+ */
+export const showDrafts = () => process.env.NODE_ENV === "development";
 
 /**
  * Published documents in display order. Parsing with the schema drops _id and
@@ -100,12 +107,20 @@ async function getAllServices(): Promise<Service[]> {
   const services = usesDb()
     ? await find(ServiceModel, serviceSchema)
     : published(seedData.services);
-  // Medical copy stays hidden until a doctor has reviewed it.
-  return services.map((service) =>
-    service.needsReview
-      ? { ...service, whoItsFor: undefined, whatToExpect: undefined, faqs: [] }
-      : service,
-  );
+  // Medical copy stays off the live site until a doctor has reviewed it.
+  // In development it shows, marked as a draft, so it can be checked.
+  return showDrafts()
+    ? services
+    : services.map((service) =>
+        service.needsReview
+          ? {
+              ...service,
+              whoItsFor: undefined,
+              whatToExpect: undefined,
+              faqs: [],
+            }
+          : service,
+      );
 }
 
 async function getAllDoctors(): Promise<Doctor[]> {
@@ -145,13 +160,18 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   });
 }
 
-/** Only FAQs a doctor has reviewed. */
+/** Only FAQs a doctor has reviewed, except in development (see showDrafts). */
 async function getAllFaqs(): Promise<Faq[]> {
   "use cache";
   cacheLife("hours");
   cacheTag("faqs");
-  if (!usesDb()) return published(seedData.faqs).filter((f) => !f.needsReview);
-  return find(FaqModel, faqSchema, { where: { needsReview: false } });
+  const reviewed = showDrafts() ? {} : { needsReview: false };
+  if (!usesDb()) {
+    return published(seedData.faqs).filter(
+      (f) => showDrafts() || !f.needsReview,
+    );
+  }
+  return find(FaqModel, faqSchema, { where: reviewed });
 }
 
 /** Empty until the hospital sends photos; there is no seed file. */
@@ -225,4 +245,21 @@ export async function getFaqs(department?: Faq["department"]): Promise<Faq[]> {
   return department
     ? faqs.filter((faq) => faq.department === department)
     : faqs;
+}
+
+/** Just what the booking form needs: names and slugs, nothing else. */
+export async function getBookingOptions(): Promise<BookingOptions> {
+  const [doctors, services] = await Promise.all([getDoctors(), getServices()]);
+  return {
+    doctors: doctors.map(({ slug, name, department }) => ({
+      slug,
+      name,
+      department,
+    })),
+    services: services.map(({ slug, title, department }) => ({
+      slug,
+      title,
+      department,
+    })),
+  };
 }

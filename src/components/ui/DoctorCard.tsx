@@ -39,8 +39,9 @@ export function DoctorCard({
     <Card id={id} className={cn("flex flex-col overflow-hidden", className)}>
       <div
         className={cn(
-          "relative flex h-[260px] items-end justify-center bg-linear-to-b",
-          accent.photo,
+          "relative flex h-[260px] items-end justify-center",
+          // Portraits are cut out on white; the tint stays until one exists.
+          photoUrl ? "bg-white" : cn("bg-linear-to-b", accent.photo),
         )}
       >
         {photoUrl ? (
@@ -62,7 +63,7 @@ export function DoctorCard({
           </svg>
         )}
         {status && (
-          <span className="absolute top-3.5 left-3.5 inline-flex h-[29px] items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-navy-900">
+          <span className="absolute top-3.5 left-3.5 inline-flex h-[29px] items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-semibold text-navy-900">
             {status}
           </span>
         )}
