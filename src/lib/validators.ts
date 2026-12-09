@@ -2,9 +2,11 @@ import { z } from "zod";
 import {
   BOOKING_WINDOW_DAYS,
   isBookableDate,
+  isSunday,
   normalizePhone,
   PHONE_ERROR,
   PHONE_REGEX,
+  SUNDAY_ERROR,
 } from "./booking";
 
 // No server-only imports here: forms use these schemas in the browser too.
@@ -214,6 +216,12 @@ export const appointmentSources = [
 
 export const appointmentSlots = ["morning", "afternoon"] as const;
 
+/**
+ * Hidden form field that people never see. Bots fill it in, and the API then
+ * pretends to accept the request without saving it.
+ */
+export const HONEYPOT_FIELD = "website";
+
 const name = z.string().trim().min(2, "Enter your name").max(80);
 
 const consent = z.literal(true, {
@@ -225,15 +233,16 @@ export const appointmentSchema = z.object({
   name,
   phone: phoneSchema,
   email: optional(z.email("Enter a valid email")),
-  department,
+  department: z.enum(departmentKeys, { error: "Choose Eye Care or Maternity" }),
   /** Doctor slug. Missing means "Any available". */
   doctor: optional(slug),
   /** Service slug */
   service: optional(slug),
   preferredDate: z.iso
     .date("Choose a date")
+    .refine((date) => !isSunday(date), { message: SUNDAY_ERROR, abort: true })
     .refine((date) => isBookableDate(date), {
-      message: `Choose a Monday–Saturday within the next ${BOOKING_WINDOW_DAYS} days`,
+      message: `Choose a date from today up to ${BOOKING_WINDOW_DAYS} days ahead`,
     }),
   preferredSlot: optional(z.enum(appointmentSlots)),
   message: optional(z.string().trim().max(500, "Keep it under 500 characters")),

@@ -21,10 +21,10 @@ import {
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
+import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { AwardCard } from "@/components/ui/AwardCard";
 import { Avatar } from "@/components/ui/Avatar";
-import { BookingBar } from "@/components/ui/BookingBar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DepartmentPanel } from "@/components/ui/DepartmentPanel";
@@ -56,6 +56,24 @@ const ADDRESS = fullAddress(settings.address);
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
 const departments = ["eye", "maternity"] as const;
+
+const BOOKING_OPTIONS = {
+  doctors: seedData.doctors.map(({ slug, name, department }) => ({
+    slug,
+    name,
+    department,
+  })),
+  services: seedData.services.map(({ slug, title, department }) => ({
+    slug,
+    title,
+    department,
+  })),
+};
+const CONTACT = {
+  phone: settings.phone,
+  whatsapp: settings.whatsapp,
+  opdHours: settings.opdHours,
+};
 
 const doctors = [
   {
@@ -231,19 +249,25 @@ export default function DevUiPage() {
         </Card>
       </Demo>
 
-      <Demo title="BookingBar">
-        {departments.map((department) => (
-          <BookingBar
-            key={department}
-            doctors={doctors.map(({ slug, name, department }) => ({
-              slug,
-              name,
-              department,
-            }))}
-            defaultDepartment={department}
-            phone={PHONE}
+      <Demo title="AppointmentForm: bar">
+        <AppointmentForm
+          variant="bar"
+          source="booking-bar"
+          options={BOOKING_OPTIONS}
+          contact={CONTACT}
+        />
+      </Demo>
+
+      <Demo title="AppointmentForm: page (pre-filled for maternity)">
+        <Card>
+          <AppointmentForm
+            variant="page"
+            source="book-page"
+            options={BOOKING_OPTIONS}
+            contact={CONTACT}
+            prefill={{ department: "maternity" }}
           />
-        ))}
+        </Card>
       </Demo>
 
       <Demo title="QuickActionCard">
