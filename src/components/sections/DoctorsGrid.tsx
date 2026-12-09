@@ -2,27 +2,60 @@ import { Users } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { DoctorCard } from "@/components/ui/DoctorCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/cn";
+import type { Department } from "@/lib/department";
 import { getDepartments, getDoctors } from "@/lib/queries";
 
+type DoctorsGridProps = {
+  /** Only this department's doctors, in its colour */
+  department?: Department;
+  className?: string;
+};
+
 /** A swipeable carousel below lg, four columns above. */
-export async function DoctorsGrid() {
+export async function DoctorsGrid({
+  department,
+  className,
+}: DoctorsGridProps = {}) {
   const [doctors, departments] = await Promise.all([
-    getDoctors(),
+    getDoctors(department),
     getDepartments(),
   ]);
+  if (doctors.length === 0) return null;
+  const only = department && departments.find(({ key }) => key === department);
+  const heading = only
+    ? {
+        title:
+          doctors.length === 1
+            ? `Meet ${doctors[0].name}`
+            : `Meet our ${only.shortName.toLowerCase()} specialists`,
+        lead: `${doctors.length === 1 ? "The doctor" : "The doctors"} in our ${only.name} department.`,
+      }
+    : {
+        title: "Meet our specialists",
+        lead: "The doctors in our eye care and maternity departments.",
+      };
   return (
-    <section className="container-page section-y">
+    <section className={cn("container-page section-y", className)}>
       <Reveal>
         <SectionHeading
           tag="Our Doctors"
           icon={Users}
-          title="Meet our specialists"
-          lead="The doctors in our eye care and maternity departments."
+          department={department}
+          {...heading}
         />
       </Reveal>
       <Reveal className="mt-10 lg:mt-14">
         {/* Bleeds to the screen edge; the padding keeps card shadows unclipped. */}
-        <ul className="-mx-(--gutter) -my-6 flex snap-x snap-mandatory scroll-px-(--gutter) [scrollbar-width:none] gap-4 overflow-x-auto px-(--gutter) py-6 lg:mx-0 lg:my-0 lg:grid lg:grid-cols-4 lg:gap-[22px] lg:overflow-visible lg:p-0">
+        <ul
+          className={cn(
+            "-mx-(--gutter) -my-6 flex snap-x snap-mandatory scroll-px-(--gutter) [scrollbar-width:none] gap-4 overflow-x-auto px-(--gutter) py-6 lg:mx-0 lg:my-0 lg:gap-[22px] lg:overflow-visible lg:p-0",
+            // A department has fewer doctors: centre them instead of a 4-column grid.
+            department
+              ? "lg:flex-wrap lg:justify-center"
+              : "lg:grid lg:grid-cols-4",
+          )}
+        >
           {doctors.map((doctor) => {
             const department = departments.find(
               ({ key }) => key === doctor.department,
@@ -30,7 +63,10 @@ export async function DoctorsGrid() {
             return (
               <li
                 key={doctor.slug}
-                className="flex w-[82%] max-w-[304px] shrink-0 snap-start lg:w-auto lg:max-w-none"
+                className={cn(
+                  "flex w-[82%] max-w-[304px] shrink-0 snap-start",
+                  department ? "lg:w-[304px]" : "lg:w-auto lg:max-w-none",
+                )}
               >
                 <DoctorCard
                   department={doctor.department}

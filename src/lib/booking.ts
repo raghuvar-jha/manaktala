@@ -31,3 +31,14 @@ export const normalizePhone = (phone: string) =>
 
 export const PHONE_REGEX = /^[6-9]\d{9}$/;
 export const PHONE_ERROR = "Enter a 10-digit Indian mobile number";
+
+export const SUNDAY_ERROR =
+  "We're closed on Sundays. Please pick Monday to Saturday.";
+
+/** "9876543210" → "98xxxxxx10", for the success message. */
+export const maskPhone = (phone: string) => {
+  const number = normalizePhone(phone);
+  return number.length < 6
+    ? number
+    : `${number.slice(0, 2)}${"x".repeat(number.length - 4)}${number.slice(-2)}`;
+};

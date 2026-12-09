@@ -5,6 +5,7 @@
     "department": "eye",
     "role": "Founder",
     "qualifications": [],
+    "photoUrl": "/doctors/dr-anil-manaktala.jpg",
     "anchorId": "Dr-Anil"
   },
   {
@@ -13,6 +14,7 @@
     "department": "maternity",
     "role": "Co-founder",
     "qualifications": [],
+    "photoUrl": "/doctors/dr-neelam-manaktala.jpg",
     "anchorId": "Dr-Neelam"
   },
   {
@@ -47,6 +49,7 @@
       }
     ],
     "externalUrl": "https://drkaranbhatia.com",
+    "photoUrl": "/doctors/dr-karan-bhatia.jpg",
     "anchorId": "Dr-Karan"
   },
   {
@@ -55,6 +58,7 @@
     "department": "eye",
     "role": "Ophthalmologist",
     "qualifications": [],
+    "photoUrl": "/doctors/dr-ruchita-manaktala-bhatia.jpg",
     "anchorId": "Dr-Ruchita"
   }
 ]

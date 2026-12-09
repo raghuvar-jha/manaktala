@@ -47,7 +47,8 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 | Dr. Karan Bhatia | Ophthalmology | Senior eye surgeon | ✅ |
 | Dr. Ruchita Manaktala Bhatia | Ophthalmology | Ophthalmologist | ✅ |
 
-- Qualifications, experience, memberships and photos for all four: ❌ **not on the homepage**. Check /team/ in a browser; otherwise request a CV and portrait from each doctor.
+- Photos: ✅ cut from a group photo supplied on 9 Dec 2026 (left to right: Dr. Karan, Dr. Anil, Dr. Neelam, Dr. Ruchita), now in `public/doctors/`. The source was a small screenshot (each face ~50 px), lightly sharpened with Real-ESRGAN blended 35% with the original; stronger upscaling distorted faces, so it was not used. Ask for the original photo or individual portraits for sharper images.
+- Qualifications, experience and memberships for all four: ❌ **not on the homepage**. Check /team/ in a browser; otherwise request a CV and portrait from each doctor.
 - Dr. Karan Bhatia (from drkaranbhatia.com ✅): super-specialist in premium cataract surgery, corneal diseases and corneal transplantation; 15+ years' experience; 45,000+ eye surgeries; 30,000+ cataract surgeries; 1,500+ corneal transplants. **These are his personal figures. Show them on his profile and card only, never as hospital totals.**
 - Dr. Karan Bhatia's profile should link to https://drkaranbhatia.com.
 
@@ -120,7 +121,7 @@ Other awards (Dr. Anil, Dr. Neelam, Dr. Ruchita, hospital): ❌ check /awards/ i
 ## 12. Assets needed from the hospital
 - [ ] Logo (SVG), or approval of the new wordmark
 - [ ] Building exterior photo (replaces the hero illustration later, optional)
-- [ ] Portraits + qualifications for all 4 doctors
+- [ ] Qualifications for all 4 doctors; full-resolution portraits (current ones are cut from a small group screenshot)
 - [ ] Photos: eye OT, labour room, recovery room, reception
 - [ ] Primary email, WhatsApp number, Google Maps link
 - [ ] Hospital-wide numbers (if they want them shown)

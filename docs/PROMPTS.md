@@ -157,7 +157,7 @@ only with consentOnFile), SiteSettings. revalidatePath after changes.
 ## QA
 
 ### P16 — QA pass
-```
+``` 
 QA against SPEC.md §8–11 and DESIGN.md §10–11: every page at 360/375/414/768/1024/1440,
 keyboard, contrast, alt text, reduced motion, Lighthouse mobile, broken links, JSON-LD,
 redirects. Grep for TODO(content), ⚠ and needsReview and produce a table of what the

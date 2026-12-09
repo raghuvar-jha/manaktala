@@ -34,17 +34,17 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [ ] Motion; compare with `home-full.jpg` at all widths
 
 ## Phase 4 — Appointments (Days 9–10)
-- [ ] AppointmentForm variants: bar, sheet (mobile), page
-- [ ] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
-- [ ] Success/error states, analytics
-- [ ] Pre-fill from doctor / service / department links
+- [x] AppointmentForm variants: bar, sheet (mobile), page
+- [x] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
+- [x] Success/error states, analytics
+- [x] Pre-fill from doctor / service / department links
 
 ## Phase 5 — Inner pages (Days 11–14)
-- [ ] `/eye-care`, `/maternity` department pages
-- [ ] `/eye-care/[slug]`, `/maternity/[slug]` service pages
-- [ ] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
-- [ ] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
-- [ ] `/privacy-policy`, `/disclaimer`, not-found, error
+- [x] `/eye-care`, `/maternity` department pages
+- [x] `/eye-care/[slug]`, `/maternity/[slug]` service pages
+- [x] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
+- [x] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
+- [x] `/privacy-policy`, `/disclaimer`, not-found, error
 
 ## Phase 6 — Admin (Days 15–17)
 - [ ] Auth + guard + admin seed

@@ -1,7 +1,10 @@
+import {
+  DepartmentPage,
+  departmentMetadata,
+} from "@/components/pages/DepartmentPage";
+
+export const generateMetadata = () => departmentMetadata("eye");
+
 export default function EyeCarePage() {
-  return (
-    <div className="container-page section-y">
-      <h1>Eye Care</h1>
-    </div>
-  );
+  return <DepartmentPage department="eye" />;
 }

@@ -1,15 +1,19 @@
 import { CalendarCheck, ShieldCheck, Stethoscope } from "lucide-react";
+import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { FloatingCards } from "@/components/hero/FloatingCards";
 import { HeroIntro } from "@/components/hero/HeroIntro";
 import { HospitalIllustration } from "@/components/hero/HospitalIllustration";
 import { Avatar } from "@/components/ui/Avatar";
-import { BookingBar } from "@/components/ui/BookingBar";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
-import { getDoctors, getSettings } from "@/lib/queries";
+import { getBookingOptions, getDoctors, getSettings } from "@/lib/queries";
 
 export async function Hero() {
-  const [doctors, { phone }] = await Promise.all([getDoctors(), getSettings()]);
+  const [doctors, { phone, whatsapp, opdHours }, options] = await Promise.all([
+    getDoctors(),
+    getSettings(),
+    getBookingOptions(),
+  ]);
   return (
     <HeroIntro>
       <section className="overflow-x-clip bg-linear-to-b from-sky to-white">
@@ -82,13 +86,11 @@ export async function Hero() {
       </section>
       {/* Straddles the hero's bottom edge on desktop. */}
       <div data-hero="bar" className="relative container-page lg:-mt-[49px]">
-        <BookingBar
-          doctors={doctors.map(({ slug, name, department }) => ({
-            slug,
-            name,
-            department,
-          }))}
-          phone={phone}
+        <AppointmentForm
+          variant="bar"
+          source="booking-bar"
+          options={options}
+          contact={{ phone, whatsapp, opdHours }}
         />
       </div>
     </HeroIntro>
