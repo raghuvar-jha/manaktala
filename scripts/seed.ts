@@ -100,13 +100,32 @@ async function main() {
     })),
   );
   await putAll(models.ServiceModel, ["department", "slug"], seedData.services);
-  await putAll(models.FacilityModel, ["slug"], seedData.facilities);
+
+  // Photos first: facilities and equipment refer to them.
+  const { photos } = seedData;
+  const photoIds = await putAll(models.PhotoModel, ["file"], photos);
+  const idByFile = new Map(photos.map(({ file }, i) => [file, photoIds[i]]));
+  const withPhotoId = <T extends { photo: string | null }>(item: T) => {
+    const id = item.photo ? idByFile.get(item.photo) : null;
+    if (id === undefined) throw new Error(`No "${item.photo}" in photos.json`);
+    return { ...item, photo: id };
+  };
+  await putAll(
+    models.FacilityModel,
+    ["slug"],
+    seedData.facilities.map(withPhotoId),
+  );
+  await putAll(
+    models.EquipmentModel,
+    ["slug"],
+    seedData.equipment.map(withPhotoId),
+  );
+
   await putAll(
     models.TestimonialModel,
     ["name", "quote"],
     seedData.testimonials,
   );
-  await putAll(models.PhotoModel, ["file"], seedData.photos);
   await putAll(models.FaqModel, ["question"], seedData.faqs);
   await putAll(
     models.SiteSettingsModel,

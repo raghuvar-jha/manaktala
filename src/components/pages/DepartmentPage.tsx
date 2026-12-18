@@ -163,7 +163,7 @@ export async function DepartmentPage({
                   icon={icons[facility.icon]}
                   title={facility.title}
                   subtitle={facility.description}
-                  imageUrl={facility.imageUrl}
+                  imageUrl={facility.photo ?? undefined}
                   light={index % 2 === 1}
                 />
               ))}

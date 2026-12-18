@@ -3,6 +3,7 @@ import {
   awardSchema,
   departmentSchema,
   doctorSchema,
+  equipmentSchema,
   facilitySchema,
   faqSchema,
   photoSchema,
@@ -13,6 +14,7 @@ import {
 import awards from "./awards.json";
 import departments from "./departments.json";
 import doctors from "./doctors.json";
+import equipment from "./equipment.json";
 import facilities from "./facilities.json";
 import faqs from "./faqs.json";
 import photos from "./photos.json";
@@ -33,6 +35,7 @@ export const seedData = {
   services: list(serviceSchema, services),
   doctors: list(doctorSchema, doctors),
   facilities: list(facilitySchema, facilities),
+  equipment: list(equipmentSchema, equipment),
   awards: list(awardSchema, awards),
   testimonials: list(testimonialSchema, testimonials),
   faqs: list(faqSchema, faqs),

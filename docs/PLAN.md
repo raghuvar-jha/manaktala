@@ -19,10 +19,11 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] GSAP helpers: Reveal, CountUp
 
 ## Phase 2 — Data (Days 4–5)
-- [ ] Models + Zod schemas (SPEC.md §4), incl. Equipment and Photo
+- [x] Models + Zod schemas (SPEC.md §4), incl. Equipment and Photo
 - [x] photos.json from CONTENT.md §13 (alt, caption, category, peopleVisible, consentConfirmed=false)
-- [ ] Seed JSON from CONTENT.md: departments, 17 services, 4 doctors, facilities, 2 awards, settings (no testimonials, no invented FAQs)
-- [ ] `scripts/seed.ts` (idempotent), `lib/queries.ts`
+- [x] Seed JSON from CONTENT.md: departments, 17 services, 4 doctors, facilities, equipment, 2 awards, settings (no testimonials, no invented FAQs)
+- [x] `scripts/seed.ts` (idempotent), `lib/queries.ts`
+- [ ] Run `npm run seed` twice against the real database once `MONGODB_URI` is set (the second run should add nothing)
 
 ## Phase 3 — Home page (Days 6–8)
 - [x] Hero with the real building photo + NABH pill + floating cards

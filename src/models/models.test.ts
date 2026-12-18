@@ -15,7 +15,18 @@ test.each([
   ],
   ["services", seedData.services.map((d) => new models.ServiceModel(d))],
   ["doctors", seedData.doctors.map((d) => new models.DoctorModel(d))],
-  ["facilities", seedData.facilities.map((d) => new models.FacilityModel(d))],
+  [
+    "facilities",
+    seedData.facilities.map(
+      (d) => new models.FacilityModel({ ...d, photo: id }),
+    ),
+  ],
+  [
+    "equipment",
+    seedData.equipment.map(
+      (d) => new models.EquipmentModel({ ...d, photo: id }),
+    ),
+  ],
   [
     "awards",
     seedData.awards.map((d) => new models.AwardModel({ ...d, recipient: id })),

@@ -15,7 +15,7 @@ import { getDepartments, getFacilities } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Facilities",
   description:
-    "An ophthalmic surgical suite, eye diagnostics, a labour and delivery room and a recuperation room at Manaktala Eye & Maternity Home, Meerut.",
+    "An operation theatre, eye diagnostics, wards, a pharmacy, an optical shop and a labour and delivery room at Manaktala Eye & Maternity Home, Meerut.",
   alternates: { canonical: "/facilities" },
 };
 
@@ -71,14 +71,14 @@ export default async function FacilitiesPage() {
                   icon={icons[facility.icon]}
                   title={facility.title}
                   subtitle={facility.description}
-                  imageUrl={facility.imageUrl}
+                  imageUrl={facility.photo ?? undefined}
                   light={index % 2 === 1}
                 />
               ))}
             </Reveal>
           </section>
         ))}
-        {facilities.some((f) => !f.imageUrl) && (
+        {facilities.some((f) => !f.photo) && (
           <DevNote>TODO(content): facility photos (CONTENT.md §5)</DevNote>
         )}
       </div>

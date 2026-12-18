@@ -10,6 +10,7 @@ import {
   awardSchema,
   departmentSchema,
   doctorSchema,
+  equipmentSchema,
   facilitySchema,
   faqSchema,
   photoSchema,
@@ -19,6 +20,7 @@ import {
   type Award,
   type Department,
   type Doctor,
+  type Equipment,
   type Facility,
   type Faq,
   type Photo,
@@ -30,6 +32,7 @@ import {
   AwardModel,
   DepartmentModel,
   DoctorModel,
+  EquipmentModel,
   FacilityModel,
   FaqModel,
   PhotoModel,
@@ -55,7 +58,7 @@ export const showDrafts = () => process.env.NODE_ENV === "development";
 /**
  * Published documents in display order. Parsing with the schema drops _id and
  * other internals, so the result is plain, cacheable and fully typed.
- * `ref` is a reference field to return as a slug.
+ * `ref` is a reference field, returned as the target's `refKey` (its slug).
  */
 async function find<T extends z.ZodType>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- any content model
@@ -64,20 +67,26 @@ async function find<T extends z.ZodType>(
   {
     where = {},
     ref,
+    refKey = "slug",
     includeUnpublished = false,
-  }: { where?: object; ref?: string; includeUnpublished?: boolean } = {},
+  }: {
+    where?: object;
+    ref?: string;
+    refKey?: string;
+    includeUnpublished?: boolean;
+  } = {},
 ): Promise<z.infer<T>[]> {
   await connectDb();
   const query = model
     .find(includeUnpublished ? where : { ...where, isPublished: true })
     .sort({ order: 1, createdAt: 1 });
-  if (ref) query.populate(ref, "slug");
+  if (ref) query.populate(ref, refKey);
   const docs: Record<string, unknown>[] = await query.lean();
   return z.array(schema).parse(
     docs.map((doc) => {
       if (!ref) return doc;
-      const target = doc[ref] as { slug: string } | null;
-      return { ...doc, [ref]: target?.slug ?? null };
+      const target = doc[ref] as Record<string, unknown> | null;
+      return { ...doc, [ref]: target?.[refKey] ?? null };
     }),
   );
 }
@@ -141,7 +150,18 @@ async function getAllFacilities(): Promise<Facility[]> {
   cacheLife("hours");
   cacheTag("facilities");
   if (!usesDb()) return published(seedData.facilities);
-  return find(FacilityModel, facilitySchema);
+  return find(FacilityModel, facilitySchema, { ref: "photo", refKey: "file" });
+}
+
+async function getAllEquipment(): Promise<Equipment[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("equipment");
+  if (!usesDb()) return published(seedData.equipment);
+  return find(EquipmentModel, equipmentSchema, {
+    ref: "photo",
+    refKey: "file",
+  });
 }
 
 async function getAllAwards(): Promise<Award[]> {
@@ -235,16 +255,36 @@ export async function getDoctor(slug: string): Promise<Doctor | undefined> {
   return (await getAllDoctors()).find((doctor) => doctor.slug === slug);
 }
 
-/** A department's facilities include the shared ones. */
+/** Drops a photo that is unpublished or lacks consent; the item itself stays. */
+async function withPublicPhotos<T extends { photo: string | null }>(
+  items: T[],
+): Promise<T[]> {
+  const files = new Set((await getPhotos()).map(({ file }) => file));
+  return items.map((item) =>
+    item.photo && !files.has(item.photo) ? { ...item, photo: null } : item,
+  );
+}
+
+/**
+ * All facilities, or one department's own. Shared areas ("both") are left out
+ * of a department's list: CONTENT.md §5 wants no facility photos on maternity
+ * until the hospital sends real ones.
+ */
 export async function getFacilities(
   department?: DepartmentKey,
 ): Promise<Facility[]> {
-  const facilities = await getAllFacilities();
+  const facilities = await withPublicPhotos(await getAllFacilities());
   return department
-    ? facilities.filter((item) =>
-        [department, "both"].includes(item.department),
-      )
+    ? facilities.filter((item) => item.department === department)
     : facilities;
+}
+
+/** All equipment, or what supports one service. */
+export async function getEquipment(serviceSlug?: string): Promise<Equipment[]> {
+  const equipment = await withPublicPhotos(await getAllEquipment());
+  return serviceSlug
+    ? equipment.filter(({ services }) => services.includes(serviceSlug))
+    : equipment;
 }
 
 /** All awards, or one doctor's. */

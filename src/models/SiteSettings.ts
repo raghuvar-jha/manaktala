@@ -5,6 +5,8 @@ const schema = new Schema(
   {
     // Always "site", so the unique index allows only one document.
     key: { ...uniqueString, enum: ["site"], default: "site" },
+    name: requiredString,
+    accreditation: requiredString,
     phone: requiredString,
     whatsapp: { type: String, default: null },
     email: { type: String, default: null },

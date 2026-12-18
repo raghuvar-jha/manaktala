@@ -38,6 +38,8 @@ const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const department = z.enum(departmentKeys);
 const icon = z.enum(iconNames);
+/** Path under public/, e.g. "/images/hospital/opd-1.jpg" */
+const photoFile = z.string().regex(/^\/images\/hospital\/[a-z0-9-]+\.jpg$/);
 
 /** Forms send "" for an empty optional field. */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -105,13 +107,36 @@ export const doctorSchema = z.object({
   ...contentFields,
 });
 
+export const facilityCategories = [
+  "patient-area",
+  "ward",
+  "emergency",
+  "service",
+  "surgical",
+] as const;
+
 export const facilitySchema = z.object({
   title: text,
   slug,
   description: text,
   icon,
+  category: z.enum(facilityCategories),
   department: z.enum([...departmentKeys, "both"]),
-  imageUrl: text.optional(),
+  /** The Photo's file */
+  photo: photoFile.nullable().default(null),
+  ...contentFields,
+});
+
+export const equipmentSchema = z.object({
+  name: text,
+  slug,
+  /** What it's for, in words a patient understands */
+  purpose: text,
+  /** The Photo's file */
+  photo: photoFile.nullable().default(null),
+  /** Slugs of the eye services it supports */
+  services: z.array(slug).default([]),
+  featured: z.boolean().default(false),
   ...contentFields,
 });
 
@@ -169,8 +194,7 @@ export const peopleVisibleOptions = [
 
 export const photoSchema = z
   .object({
-    /** Path under public/, e.g. "/images/hospital/opd-1.jpg" */
-    file: z.string().regex(/^\/images\/hospital\/[a-z0-9-]+\.jpg$/),
+    file: photoFile,
     alt: text,
     caption: text,
     category: z.enum(photoCategories),
@@ -189,6 +213,8 @@ export const photoSchema = z
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:mm");
 
 export const siteSettingsSchema = z.object({
+  name: text,
+  accreditation: text,
   phone: text,
   // Null until the hospital confirms them; the UI hides what's missing.
   whatsapp: text.nullable().default(null),
@@ -215,6 +241,7 @@ export type Department = z.infer<typeof departmentSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Doctor = z.infer<typeof doctorSchema>;
 export type Facility = z.infer<typeof facilitySchema>;
+export type Equipment = z.infer<typeof equipmentSchema>;
 export type Award = z.infer<typeof awardSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
