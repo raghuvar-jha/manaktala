@@ -7,7 +7,17 @@ import { pickPhotos } from "@/lib/photos";
 import { getPhotos } from "@/lib/queries";
 
 /** Doesn't say who is who in the photo: the hospital hasn't confirmed it. */
-export async function TeamBanner({ className }: { className?: string }) {
+export async function TeamBanner({
+  heading: Heading = "h3",
+  showLink = true,
+  className,
+}: {
+  /** "h2" when no section heading comes before it */
+  heading?: "h2" | "h3";
+  /** The link to /doctors; off on that page itself */
+  showLink?: boolean;
+  className?: string;
+}) {
   const [team] = pickPhotos(await getPhotos({ category: "team" }), [
     { file: "team-of-doctors.jpg" },
   ]);
@@ -32,21 +42,23 @@ export async function TeamBanner({ className }: { className?: string }) {
         >
           One family, one team
         </Tag>
-        <h3 className="mt-4 text-[26px] leading-[1.15] font-extrabold text-white lg:text-[32px]">
+        <Heading className="mt-4 text-[26px] leading-[1.15] font-extrabold text-white lg:text-[32px]">
           Two generations of specialists
-        </h3>
+        </Heading>
         <p className="mt-3">
           Founded in 2000 by Dr. Anil Manaktala and Dr. Neelam Manaktala, and
           carried forward with Dr. Karan Bhatia and Dr. Ruchita Manaktala
           Bhatia.
         </p>
-        <Button
-          href="/doctors"
-          iconEnd={ArrowRight}
-          className="mt-6 sm:self-start"
-        >
-          Meet the team
-        </Button>
+        {showLink && (
+          <Button
+            href="/doctors"
+            iconEnd={ArrowRight}
+            className="mt-6 sm:self-start"
+          >
+            Meet the team
+          </Button>
+        )}
       </div>
     </div>
   );

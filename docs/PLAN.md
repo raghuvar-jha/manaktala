@@ -48,9 +48,10 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 ## Phase 5 — Inner pages (Days 11–14)
 - [x] `/eye-care`, `/maternity` department pages
 - [x] `/eye-care/[slug]`, `/maternity/[slug]` service pages ("who it's for" and "what to expect" wait for doctor-approved copy)
-- [ ] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
-- [ ] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
-- [ ] `/privacy-policy`, `/disclaimer`, not-found, error
+- [x] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
+- [x] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
+- [x] `/privacy-policy`, `/disclaimer`, not-found, error
+- [ ] Look at every inner page in a browser at 360, 375, 768 and 1440
 
 ## Phase 6 — Admin (Days 15–17)
 - [ ] Auth + guard + admin seed

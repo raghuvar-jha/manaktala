@@ -23,6 +23,8 @@ type VisitUsProps = {
   whatsapp?: string | null;
   directionsHref: string;
   map: ReactNode;
+  /** Shown above the map */
+  photo?: ReactNode;
   className?: string;
 };
 
@@ -38,6 +40,7 @@ export function VisitUs({
   whatsapp,
   directionsHref,
   map,
+  photo,
   className,
 }: VisitUsProps) {
   return (
@@ -96,7 +99,12 @@ export function VisitUs({
           )}
         </div>
       </div>
-      <div className="relative aspect-4/3 bg-blue-50 lg:aspect-auto">{map}</div>
+      <div className="flex flex-col">
+        {photo}
+        <div className="relative aspect-4/3 bg-blue-50 lg:aspect-auto lg:min-h-80 lg:flex-1">
+          {map}
+        </div>
+      </div>
     </div>
   );
 }

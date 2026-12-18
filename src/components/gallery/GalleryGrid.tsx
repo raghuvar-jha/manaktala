@@ -72,16 +72,21 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
               type="button"
               onClick={() => setOpen(index)}
               aria-label={`Open photo: ${photo.caption}. ${photo.alt}`}
-              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-tile bg-sky"
+              className="group block w-full cursor-zoom-in rounded-card text-left"
             >
-              <Image
-                src={photo.file}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                style={{ objectPosition: photo.focalPoint }}
-                className="object-cover photo-tone transition-transform duration-300 motion-safe:group-hover:scale-105"
-              />
+              <span className="relative block aspect-square overflow-hidden rounded-card bg-sky">
+                <Image
+                  src={photo.file}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  style={{ objectPosition: photo.focalPoint }}
+                  className="object-cover photo-tone transition-transform duration-300 motion-safe:group-hover:scale-105"
+                />
+              </span>
+              <span className="block px-1 pt-2 pb-1 text-[14.5px] leading-snug font-semibold text-navy-900">
+                {photo.caption}
+              </span>
             </button>
           </li>
         ))}

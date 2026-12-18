@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { BuildingPhoto } from "@/components/media/BuildingPhoto";
 import { VisitUs } from "@/components/sections/VisitUs";
 import { Card } from "@/components/ui/Card";
 import { crumbsTo, PageHeader } from "@/components/ui/PageHeader";
@@ -34,7 +35,14 @@ export default async function ContactPage() {
         lead={fullAddress(settings.address)}
       />
       <div className="pt-14 md:pt-24">
-        <VisitUs />
+        <VisitUs
+          photo={
+            <BuildingPhoto
+              sizes="(min-width: 1024px) 686px, 100vw"
+              className="aspect-16/10 shrink-0"
+            />
+          }
+        />
       </div>
       <section
         aria-labelledby="contact-form"
