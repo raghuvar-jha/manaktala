@@ -28,15 +28,15 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 ## Phase 3 — Home page (Days 6–8)
 - [x] Hero with the real building photo + NABH pill + floating cards
 - [x] BookingBar (static shell)
-- [ ] Quick actions, Departments, Stats band
-- [ ] Doctors grid / carousel
+- [x] Quick actions, Departments, Stats band
+- [x] Doctors grid / carousel
 - [x] Team photo banner
 - [x] Advanced diagnostics (8 equipment photo cards + chips)
 - [x] Surgical care (OT photo grid, navy)
 - [x] Hospital facilities (12 photo cards)
-- [ ] Awards + feedback card
-- [ ] Visit us (map embed lazy-loaded), CTA band
-- [ ] Motion; compare with `home-full.jpg` at all widths
+- [x] Awards + feedback card
+- [x] Visit us (map embed lazy-loaded), CTA band
+- [x] Motion; compare with `home-full.jpg` at all widths
 
 ## Phase 4 — Appointments (Days 9–10)
 - [ ] AppointmentForm variants: bar, sheet (mobile), page
