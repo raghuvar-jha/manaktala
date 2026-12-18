@@ -59,7 +59,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 ## Phase 7 — SEO, QA, launch (Days 18–20)
 - [ ] Metadata, JSON-LD (Hospital, Physician, MedicalProcedure, FAQPage), sitemap, robots, OG
 - [ ] 301 map; check Search Console for other old URLs
-- [ ] Mobile performance budget; Lighthouse
+- [ ] Mobile performance budget; Lighthouse (home page first-load JS is 228 KB gz against a 170 KB budget: React + Next ≈ 130 KB, GSAP 45 KB, react-hook-form 13 KB)
 - [ ] Accessibility pass
 - [ ] Security headers, rate limits, no PII in logs
 - [ ] Hospital sign-off on content, privacy policy, claims

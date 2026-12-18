@@ -1,6 +1,6 @@
 import type { BaseSyntheticEvent, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import { HONEYPOT_FIELD } from "@/lib/validators";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 
 // Pieces shared by the appointment and feedback forms.
 

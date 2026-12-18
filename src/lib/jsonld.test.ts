@@ -28,6 +28,14 @@ test("hospital hours match the OPD timings", () => {
   expect(JSON.stringify(hours)).not.toContain("Sunday");
 });
 
+test("the hospital entry has the building photo and its accreditation", () => {
+  const { image, description } = hospitalJsonLd(settings, doctors);
+  expect(seedData.photos.map(({ file }) => file)).toContain(
+    new URL(image).pathname,
+  );
+  expect(description).toContain("NABH");
+});
+
 test("every doctor the hospital lists has a Physician entry", () => {
   const ids = doctors.map((d) => physicianJsonLd(d, settings, awards)["@id"]);
   const { employee } = hospitalJsonLd(settings, doctors);

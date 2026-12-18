@@ -1,4 +1,4 @@
-import { HONEYPOT_FIELD } from "./validators";
+import { HONEYPOT_FIELD } from "./honeypot";
 
 // Shared by the public POST routes.
 

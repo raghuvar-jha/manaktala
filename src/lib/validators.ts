@@ -274,12 +274,6 @@ export const appointmentSources = [
 
 export const appointmentSlots = ["morning", "afternoon"] as const;
 
-/**
- * Hidden form field that people never see. Bots fill it in, and the API then
- * pretends to accept the request without saving it.
- */
-export const HONEYPOT_FIELD = "website";
-
 const name = z.string().trim().min(2, "Enter your name").max(80);
 
 const consent = z.literal(true, {

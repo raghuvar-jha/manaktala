@@ -9,8 +9,6 @@ import {
   type ReactNode,
 } from "react";
 import { useForm, useWatch, type Resolver } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { z } from "zod";
 import {
   ArrowRight,
   Baby,
@@ -30,19 +28,13 @@ import { addDays, BOOKING_WINDOW_DAYS, todayInIndia } from "@/lib/booking";
 import { cn } from "@/lib/cn";
 import { telHref } from "@/lib/contact";
 import { accents, type Department } from "@/lib/department";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 import type { BookingOptions, Prefill } from "@/lib/prefill";
-import {
-  appointmentSchema,
-  HONEYPOT_FIELD,
-  type appointmentSources,
-  type SiteSettings,
-} from "@/lib/validators";
+import type { appointmentSources, SiteSettings } from "@/lib/validators";
+import type { FormOutput } from "./appointment-resolver";
 import { Field, Honeypot, readHoneypot, SelectWrap } from "./fields";
 import { RequestReceived } from "./RequestReceived";
 
-// The visitor fills these in; source and utm are added when sending.
-const formSchema = appointmentSchema.omit({ source: true, utm: true });
-type FormOutput = z.output<typeof formSchema>;
 type FormValues = {
   department: Department | "";
   doctor: string;
@@ -57,12 +49,21 @@ type FormValues = {
 };
 type FieldName = keyof FormValues;
 
-// Empty strings for "not chosen" don't match the schema's input type.
-const resolver = zodResolver(formSchema) as unknown as Resolver<
-  FormValues,
-  unknown,
-  FormOutput
->;
+type FormResolver = Resolver<FormValues, unknown, FormOutput>;
+
+/** Loads Zod on first use, to keep it out of the home page's first load. */
+const resolver: FormResolver = async (values, context, options) => {
+  let validate: FormResolver;
+  try {
+    const { appointmentResolver } = await import("./appointment-resolver");
+    // Empty strings for "not chosen" don't match the schema's input type.
+    validate = appointmentResolver as unknown as FormResolver;
+  } catch {
+    // Couldn't load it (bad connection). The API checks every field again.
+    return { values: values as unknown as FormOutput, errors: {} };
+  }
+  return validate(values, context, options);
+};
 
 /** The bar shows these first; the rest of the form opens below. */
 const barFields: FieldName[] = [
