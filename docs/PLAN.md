@@ -3,10 +3,10 @@
 Tick boxes as you go. Each phase ends deployable. Build and check every UI task at 375px first.
 
 ## Phase 0 — Setup (Day 1)
-- [ ] Next.js app (TS strict, App Router, Tailwind v4, ESLint, `src/`, `@/*`)
-- [ ] Deps: `mongoose zod react-hook-form @hookform/resolvers gsap @gsap/react lucide-react clsx tailwind-merge next-auth bcryptjs resend`
-- [ ] Dev deps: `vitest tsx prettier prettier-plugin-tailwindcss`
-- [ ] Scripts: `typecheck`, `test`, `seed`
+- [x] Next.js app (TS strict, App Router, Tailwind v4, ESLint, `src/`, `@/*`)
+- [x] Deps: `mongoose zod react-hook-form @hookform/resolvers gsap @gsap/react lucide-react clsx tailwind-merge next-auth bcryptjs resend`
+- [x] Dev deps: `vitest tsx prettier prettier-plugin-tailwindcss`
+- [x] Scripts: `typecheck`, `test`, `seed`
 - [ ] MongoDB Atlas + `.env.local`; GitHub + Vercel previews
 - [ ] Open the old inner pages (/team/, /about-us/, /maternity, /awards/, /faqs-feedback/, /happy-patients/) in a browser and copy any extra facts into `docs/CONTENT.md`
 - [ ] Send the hospital the "Assets needed" list (CONTENT.md §12) and the open questions below
