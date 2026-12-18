@@ -1,0 +1,92 @@
+[
+  {
+    "name": "IOL Master 700",
+    "slug": "iol-master-700",
+    "purpose": "Measures the eye to choose the right lens power for cataract surgery",
+    "photo": "/images/hospital/iol-master-700.jpg",
+    "services": ["cataract-surgery"],
+    "featured": true
+  },
+  {
+    "name": "OCT & Fundus Photo",
+    "slug": "oct-fundus-photo",
+    "purpose": "Scans and photos of the retina and optic nerve",
+    "photo": "/images/hospital/oct-fundus-photo.jpg",
+    "services": ["diabetic-retinopathy", "glaucoma"],
+    "featured": true
+  },
+  {
+    "name": "Corneal Topography & Aberrometry",
+    "slug": "corneal-topography-aberrometry",
+    "purpose": "Maps the cornea for keratoconus, LASIK and transplants",
+    "photo": "/images/hospital/corneal-topography-aberrometry.jpg",
+    "services": ["keratoconus", "lasik-refractive", "cornea-clinic"],
+    "featured": true
+  },
+  {
+    "name": "Visual Field Perimeter",
+    "slug": "visual-field-perimeter",
+    "purpose": "Tests side vision, used in glaucoma",
+    "photo": "/images/hospital/visual-field-perimeter.jpg",
+    "services": ["glaucoma"],
+    "featured": true
+  },
+  {
+    "name": "YAG Laser",
+    "slug": "yag-laser",
+    "purpose": "Laser treatment done in the OPD",
+    "photo": "/images/hospital/yag-laser.jpg",
+    "services": [],
+    "featured": true
+  },
+  {
+    "name": "Slit Lamp with Imaging System",
+    "slug": "slit-lamp-imaging",
+    "purpose": "Detailed eye examination, with photos and video recorded",
+    "photo": "/images/hospital/opd-2.jpg",
+    "services": [],
+    "featured": true
+  },
+  {
+    "name": "A-Scan",
+    "slug": "a-scan",
+    "purpose": "Ultrasound eye-length measurement",
+    "photo": "/images/hospital/a-scan.jpg",
+    "services": [],
+    "featured": true
+  },
+  {
+    "name": "Synoptophore",
+    "slug": "synoptophore",
+    "purpose": "Squint and binocular vision assessment",
+    "photo": "/images/hospital/synoptophore.jpg",
+    "services": ["squint"],
+    "featured": true
+  },
+  {
+    "name": "Auto-Refractometer, Auto-Keratometer & Lensometer",
+    "slug": "auto-refractometer-keratometer-lensometer",
+    "purpose": "Quick, accurate measurement of glasses power and corneal curvature",
+    "photo": "/images/hospital/auto-refractometer-keratometer.jpg",
+    "services": ["refraction"]
+  },
+  {
+    "name": "Rebound Tonometer",
+    "slug": "rebound-tonometer",
+    "purpose": "Eye pressure check without anaesthetic drops",
+    "services": ["glaucoma"]
+  },
+  {
+    "name": "Indirect Ophthalmoscope & Retinoscope",
+    "slug": "indirect-ophthalmoscope-retinoscope",
+    "purpose": "Retina examination, and glasses power in children",
+    "services": ["diabetic-retinopathy", "refraction"]
+  },
+  {
+    "name": "Operating microscope with surgery recording system",
+    "slug": "surgery-recording-system",
+    "purpose": "Used for cataract surgery and corneal transplantation, recorded on video",
+    "photo": "/images/hospital/surgery-recording-system.jpg",
+    "services": ["cataract-surgery", "cornea-clinic"]
+  }
+]

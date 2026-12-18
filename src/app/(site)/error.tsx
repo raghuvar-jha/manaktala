@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/Button";
 /** Inside the site layout, so the header's phone number stays visible. */
 export default function SiteError({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  /** Fetches the page again; reset() would only re-render the same data. */
+  retry: () => void;
 }) {
   useEffect(() => {
     // The digest links this to the server log without exposing details.
@@ -26,7 +27,7 @@ export default function SiteError({
           using the number at the top of the page.
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button onClick={reset} icon={RotateCw}>
+          <Button onClick={() => retry()} icon={RotateCw}>
             Try again
           </Button>
           <Button href="/" variant="outline" icon={Home}>

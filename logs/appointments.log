@@ -1,0 +1,22 @@
+P10 is finished and committed as `c9f7fac`, but no appointment request has been saved to a real database or emailed yet. There is no `.env.local`, so I tested those two steps only with mocks.
+
+Most of P10 was already in the repo from an earlier commit, with its boxes unticked. I checked it against the spec instead of rebuilding it.
+
+**Changed in this phase**
+- **Bug fixed:** tapping "privacy policy" in the mobile booking sheet changed the page behind the sheet while the sheet stayed open on top. The policy now opens in a new tab, so nothing the patient typed is lost.
+- **Tests added:** these cover saving a request, refusing a doctor or service that isn't in the chosen department, and keeping the patient's message out of maternity emails.
+- **Plan updated:** the four Phase 4 boxes in `docs/PLAN.md` are ticked, and I added an unticked one for a real end-to-end request.
+
+**Checks**
+- Build, lint, typecheck and all 113 tests pass.
+- In headless Chrome, the booking page fits at 360, 375, 768 and 1440px with no sideways scrolling.
+- The mobile sheet and the home page booking bar both work through to "Request received", using a simulated server reply.
+- In those browser runs, links pre-filled the form, Sundays were refused, and the sheet sent its analytics event.
+
+**Still needed**
+- **Before launch:** set `MONGODB_URI`, `RESEND_API_KEY` and `APPOINTMENT_NOTIFY_EMAIL`, then send one real request. Without the database, the form says online booking is unavailable and shows the phone number. Without the email settings, requests are saved but staff aren't notified.
+- **Rate limiting:** set the two Upstash variables in production; otherwise each server instance counts requests separately.
+- **Admin link:** staff emails link to `/admin/appointments/…`, which won't exist until P14.
+- **From the hospital:** the WhatsApp button stays hidden until they confirm the number. They also need to say whether requests go to one inbox or one per department.
+
+PHASE DONE

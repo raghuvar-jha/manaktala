@@ -9,6 +9,14 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#FFFFFF",
     theme_color: "#1D6FE0",
-    icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
+    lang: "en-IN",
+    icons: [192, 512].flatMap((size) =>
+      (["any", "maskable"] as const).map((purpose) => ({
+        src: `/icon/${size}`,
+        sizes: `${size}x${size}`,
+        type: "image/png",
+        purpose,
+      })),
+    ),
   };
 }

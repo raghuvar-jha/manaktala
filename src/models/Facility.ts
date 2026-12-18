@@ -1,5 +1,5 @@
 import { Schema } from "mongoose";
-import { departmentKeys } from "@/lib/validators";
+import { departmentKeys, facilityCategories } from "@/lib/validators";
 import {
   contentFields,
   defineModel,
@@ -13,8 +13,9 @@ const schema = new Schema(
     slug: uniqueString,
     description: requiredString,
     icon: requiredString,
+    category: { ...requiredString, enum: facilityCategories },
     department: { ...requiredString, enum: [...departmentKeys, "both"] },
-    imageUrl: String,
+    photo: { type: Schema.Types.ObjectId, ref: "Photo", default: null },
     ...contentFields,
   },
   { timestamps: true },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CircleHelp, Hospital, Stethoscope } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
+import { PhotoGrid } from "@/components/media/PhotoGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DoctorsGrid } from "@/components/sections/DoctorsGrid";
@@ -20,11 +21,13 @@ import {
   faqPageJsonLd,
   medicalProcedureJsonLd,
 } from "@/lib/jsonld";
+import { toPhotoItems } from "@/lib/photos";
 import {
   getDepartment,
   getDoctors,
   getFacilities,
   getFaqs,
+  getPhotos,
   getServices,
   getSettings,
 } from "@/lib/queries";
@@ -63,7 +66,7 @@ export async function DepartmentPage({
 }: {
   department: Department;
 }) {
-  const [department, services, doctors, facilities, faqs, settings] =
+  const [department, services, doctors, facilities, faqs, settings, photos] =
     await Promise.all([
       getDepartment(key),
       getServices(key),
@@ -71,6 +74,7 @@ export async function DepartmentPage({
       getFacilities(key),
       getFaqs(key),
       getSettings(),
+      getPhotos(),
     ]);
   if (!department) notFound();
 
@@ -80,6 +84,15 @@ export async function DepartmentPage({
     { label: department.shortName, href: path },
   ];
   const lead = doctors.find(({ slug }) => slug === department.leadDoctor);
+  const facilityCards = toPhotoItems(
+    photos,
+    facilities.map(({ title, description, photo }) => ({
+      title,
+      text: description,
+      photo,
+    })),
+  );
+  const plainFacilities = facilities.filter(({ photo }) => !photo);
   const reviewedFaqs = faqs.filter((faq) => !faq.needsReview);
   const draftFaqs = faqs.filter((faq) => faq.needsReview);
 
@@ -155,19 +168,27 @@ export async function DepartmentPage({
                 title={`Facilities for ${department.shortName.toLowerCase()}`}
               />
             </Reveal>
-            <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14">
-              {facilities.map((facility, index) => (
-                <FacilityTile
-                  key={facility.slug}
-                  department={key}
-                  icon={icons[facility.icon]}
-                  title={facility.title}
-                  subtitle={facility.description}
-                  imageUrl={facility.imageUrl}
-                  light={index % 2 === 1}
-                />
-              ))}
-            </Reveal>
+            {facilityCards.length > 0 && (
+              <PhotoGrid
+                items={facilityCards}
+                centered
+                className="mt-10 lg:mt-14"
+              />
+            )}
+            {plainFacilities.length > 0 && (
+              <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14">
+                {plainFacilities.map((facility, index) => (
+                  <FacilityTile
+                    key={facility.slug}
+                    department={key}
+                    icon={icons[facility.icon]}
+                    title={facility.title}
+                    subtitle={facility.description}
+                    light={index % 2 === 1}
+                  />
+                ))}
+              </Reveal>
+            )}
           </div>
         </section>
       )}

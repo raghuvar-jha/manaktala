@@ -17,7 +17,8 @@ const variants = {
 // Always 48px on mobile; the sizes differ from md up.
 const sizes = {
   md: "h-12 px-6 text-[15.5px] md:h-[50px]",
-  sm: "h-12 px-4 text-[14.5px] md:h-[42px]",
+  // Stays 48px on tablets, which are touch screens too.
+  sm: "h-12 px-4 text-[14.5px] lg:h-[42px]",
 };
 
 type StyleProps = {

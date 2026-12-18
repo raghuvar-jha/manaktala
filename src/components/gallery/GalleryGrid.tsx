@@ -4,20 +4,25 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { GalleryItem } from "@/lib/validators";
+import type { Photo } from "@/lib/validators";
 
-export const categoryLabels: Record<GalleryItem["category"], string> = {
+export const categoryLabels: Record<Photo["category"], string> = {
   hospital: "Hospital",
-  "eye-ot": "Eye operation theatre",
-  maternity: "Maternity",
-  events: "Events",
-  awards: "Awards",
+  opd: "OPD",
+  diagnostics: "Diagnostics",
+  ot: "Operation theatre",
+  wards: "Wards",
+  services: "Services",
+  team: "Our team",
 };
 
-type Photo = Pick<GalleryItem, "imageUrl" | "alt" | "category">;
+type GalleryPhoto = Pick<
+  Photo,
+  "file" | "alt" | "caption" | "category" | "focalPoint"
+>;
 
 /** Photo grid with a category filter and a keyboard and swipe lightbox. */
-export function GalleryGrid({ photos }: { photos: Photo[] }) {
+export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   const [category, setCategory] = useState<Photo["category"] | "all">("all");
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -62,20 +67,26 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
 
       <ul className="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
         {shown.map((photo, index) => (
-          <li key={photo.imageUrl}>
+          <li key={photo.file}>
             <button
               type="button"
               onClick={() => setOpen(index)}
-              aria-label={`Open photo: ${photo.alt}`}
-              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-tile bg-sky"
+              aria-label={`Open photo: ${photo.caption}. ${photo.alt}`}
+              className="group block w-full cursor-zoom-in rounded-card text-left"
             >
-              <Image
-                src={photo.imageUrl}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
-              />
+              <span className="relative block aspect-square overflow-hidden rounded-card bg-sky">
+                <Image
+                  src={photo.file}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  style={{ objectPosition: photo.focalPoint }}
+                  className="object-cover photo-tone transition-transform duration-300 motion-safe:group-hover:scale-105"
+                />
+              </span>
+              <span className="block px-1 pt-2 pb-1 text-[14.5px] leading-snug font-semibold text-navy-900">
+                {photo.caption}
+              </span>
             </button>
           </li>
         ))}
@@ -120,8 +131,8 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
             </div>
             <div className="relative min-h-0 flex-1">
               <Image
-                key={current.imageUrl}
-                src={current.imageUrl}
+                key={current.file}
+                src={current.file}
                 alt={current.alt}
                 fill
                 sizes="100vw"
@@ -133,7 +144,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
                 <ChevronLeft aria-hidden className="size-6" />
               </NavButton>
               <span className="text-center text-[15px]">
-                {current.alt}
+                {current.caption}
                 <span className="block text-sm text-white/70">
                   {categoryLabels[current.category]}
                 </span>

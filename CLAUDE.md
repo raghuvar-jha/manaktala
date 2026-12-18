@@ -9,10 +9,11 @@ Read this first in every session, then the doc for your task:
 | `docs/CONTENT.md` | Writing copy or seed data. **The only source of facts.** |
 | `docs/PLAN.md` | Deciding what to build next; tick boxes when done |
 | `docs/PROMPTS.md` | Human-facing prompt sequence |
-| `docs/reference/` | `home-hero.jpg`, `home-full.jpg` (approved design), `home-prototype.html` (exact HTML/CSS of the design: copy spacing, colours and the hero building SVG from here) |
+| `docs/reference/` | `home-hero.jpg`, `home-full.jpg` (approved design with real photos), `home-prototype.html` (exact HTML/CSS of the design) |
+| `public/images/hospital/` | 34 real hospital photos. Which photo goes where, and which need consent: CONTENT.md §13 |
 
 ## Project in one paragraph
-Redesign and rebuild of https://manaktalahospital.in, the site of **Manaktala Eye & Maternity Home**, a family-run hospital in Arya Nagar, Meerut, established in 2000, with two departments: **Ophthalmology** (Dr. Anil Manaktala, Dr. Karan Bhatia, Dr. Ruchita Manaktala Bhatia) and **Obstetrics & Gynaecology** (Dr. Neelam Manaktala). The new site is a clean, modern hospital design (white + medical blue, rose for maternity). Goal: **more appointment requests and calls, mostly from mobile users**, and a clear split between the two departments.
+Redesign and rebuild of https://manaktalahospital.in, the site of **Manaktala Eye & Maternity Home**, a **NABH accredited**, family-run centre at 110 Arya Nagar, Sardhana Road, Kanker Khera, Meerut, established in 2000, with two departments: **Ophthalmology** (Dr. Anil Manaktala, Dr. Karan Bhatia, Dr. Ruchita Manaktala Bhatia) and **Obstetrics & Gynaecology** (Dr. Neelam Manaktala). The new site is a clean, modern hospital design (white + medical blue, rose for maternity) built around **real photos** of the building, team, equipment, OT and wards. Goal: **more appointment requests and calls, mostly from mobile users**, and a clear split between the two departments.
 
 Sister project: drkaranbhatia.com (Dr. Karan's personal site) uses the same stack in a separate repo. Don't copy its teal theme or 3D eye here.
 
@@ -37,9 +38,10 @@ src/
   components/
     ui/        # Button, Input, Select, Card, Tag, IconTile, SectionHeading…
     layout/    # TopBar, Header, MobileNav, Footer, MobileCtaBar
-    sections/  # Hero, BookingBar, QuickActions, Departments, StatsBand,
-               # DoctorsGrid, WhyFacilities, Awards, VisitUs, CtaBand
-    hero/      # HospitalIllustration (SVG from the prototype), FloatingCards
+    sections/  # Hero, BookingBar, QuickActions, Departments, StatsBand, TeamBanner,
+               # DoctorsGrid, Diagnostics, SurgicalCare, Facilities, Awards, VisitUs, CtaBand
+    media/     # PhotoCard, PhotoGrid, Lightbox
+    hero/      # HeroPhoto, FloatingCards, NabhBadge
     forms/     # AppointmentForm (bar / panel / sheet / page), FeedbackForm
     motion/    # gsap.ts, Reveal, CountUp
   lib/  models/  data/
@@ -73,4 +75,5 @@ npm run seed
 13. Accessibility: landmarks, labels, focus rings, AA contrast, alt text, `lang="en-IN"`.
 14. `next/image` for images, `next/font` for fonts.
 15. Small commits, conventional messages.
-16. **Done means:** build, lint, typecheck and test pass; checked at mobile widths; PLAN.md box ticked; summary lists changes and any TODO(content).
+16. **Real photos only.** Use files from `public/images/hospital/`. No AI-generated, stock or illustrated images of the hospital, doctors or patients. Never publish a photo marked "patient ⚠" in CONTENT.md §13 unless `consentConfirmed` is true.
+17. **Done means:** build, lint, typecheck and test pass; checked at mobile widths; PLAN.md box ticked; summary lists changes and any TODO(content).

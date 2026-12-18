@@ -27,7 +27,13 @@ export const shortAddress = ({ street, city }: SiteSettings["address"]) =>
   `${street}, ${city}`;
 
 export const fullAddress = (address: SiteSettings["address"]) =>
-  `${shortAddress(address)}, ${address.state} ${address.pincode}`;
+  `${shortAddress(address)} ${address.pincode}`;
+
+/** ["110 Arya Nagar, Sardhana Road", "Kanker Khera, Meerut"] */
+export function addressLines(address: SiteSettings["address"]) {
+  const parts = shortAddress(address).split(", ");
+  return [parts.slice(0, -2).join(", "), parts.slice(-2).join(", ")];
+}
 
 const placeQuery = (address: SiteSettings["address"]) =>
   encodeURIComponent(fullAddress(address));

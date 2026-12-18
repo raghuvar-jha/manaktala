@@ -20,6 +20,9 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  // Pages without their own openGraph use this with their title and description.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 // "cover" makes the safe-area insets available to the MobileCtaBar.

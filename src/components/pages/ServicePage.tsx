@@ -6,6 +6,10 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DoctorsGrid } from "@/components/sections/DoctorsGrid";
 import { PageHero } from "@/components/sections/PageHero";
+import {
+  ServiceEquipment,
+  serviceEquipment,
+} from "@/components/sections/ServiceEquipment";
 import { Button } from "@/components/ui/Button";
 import { DevNote, Draft } from "@/components/ui/DraftNotice";
 import { FaqList } from "@/components/ui/FaqList";
@@ -84,12 +88,14 @@ export async function ServicePage({
   department: Department;
   slug: string;
 }) {
-  const [department, service, services, settings] = await Promise.all([
-    getDepartment(key),
-    getService(key, slug),
-    getServices(key),
-    getSettings(),
-  ]);
+  const [department, service, services, settings, { cards, others }] =
+    await Promise.all([
+      getDepartment(key),
+      getService(key, slug),
+      getServices(key),
+      getSettings(),
+      serviceEquipment(slug),
+    ]);
   if (!department || !service) notFound();
 
   const accent = accents[key];
@@ -103,6 +109,7 @@ export async function ServicePage({
   const bookHref = `/book-appointment?department=${key}&service=${service.slug}`;
   const related = relatedServices(services, service.slug);
   const draft = service.needsReview;
+  const hasEquipment = cards.length + others.length > 0;
   // Draft copy only arrives in development (lib/queries.ts).
   const hasCopy = Boolean(
     service.details.length ||
@@ -176,6 +183,13 @@ export async function ServicePage({
                   <Prose text={service.whoItsFor} className="mt-4" />
                 </section>
               </Draft>
+            )}
+
+            {!service.whatToExpect && (
+              <DevNote>
+                TODO(content): who it&apos;s for and what to expect, for doctor
+                review
+              </DevNote>
             )}
 
             {service.whatToExpect && (
@@ -260,7 +274,14 @@ export async function ServicePage({
         </div>
       )}
 
-      <DoctorsGrid department={key} className={cn(hasCopy && "pt-0 md:pt-0")} />
+      {hasEquipment && (
+        <ServiceEquipment department={key} cards={cards} others={others} />
+      )}
+
+      <DoctorsGrid
+        department={key}
+        className={cn(hasCopy && !hasEquipment && "pt-0 md:pt-0")}
+      />
 
       {related.length > 0 && (
         <section className="bg-sky">

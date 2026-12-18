@@ -1,0 +1,28 @@
+The home page is finished and committed, but it **misses the JavaScript budget**: 228 KB gzipped on first load against the 170 KB limit in `SPEC.md`. Build, lint, typecheck and all 108 tests pass.
+
+| Prompt | Result |
+|---|---|
+| P6, P6b | Skipped, already ticked |
+| P7: booking bar, quick actions | Already in the repo; I checked it and ticked it (`2c0d9e5`) |
+| P8: remaining sections | Already in the repo; I compared it with the reference and ticked it (`c3b6590`) |
+| P9: metadata, JSON-LD | Added the building photo and NABH status to the hospital's search data, and cut first-load JS from 261 KB (`7d28866`) |
+
+**Browser checks:** I tested in Chrome at 360, 375, 768 and 1440.
+- **Layout:** nothing overflows sideways, no images are broken, and tap targets are at least 48px at the three smaller widths.
+- **Booking bar:** it filters doctors by department and rejects Sundays. I didn't submit a request.
+- **Map:** I blocked Google Maps during the checks, so look at the map yourself.
+
+**JavaScript size:** the form's validation code now loads only when someone uses the form. React and Next.js alone take about 130 KB, and the GSAP animation library another 45 KB. Loading GSAP later is the next thing to try; I noted this in Phase 7 of `docs/PLAN.md`.
+
+**Differences from the reference design**
+- **Left out as unconfirmed:** the star rating, "Loved by families", IVF & Fertility, email and WhatsApp.
+- **Reworded:** claims such as "senior doctors see every patient themselves".
+- **Doctor cards:** they show the portraits already in the repo instead of silhouettes.
+
+**For you to confirm before launch**
+- **Doctor portraits:** `CONTENT.md` still lists these as not received, so confirm each doctor has approved theirs.
+- **Staff photos:** reception, pharmacy, optical shop, refraction room and pathology show staff who need to agree.
+- **Pathology photo:** it shows the Dr Lal PathLabs name and a phone number, so check that's allowed.
+- **A-scan photo:** the file has a white border that shows on its card; a clean original would fix it.
+
+PHASE DONE

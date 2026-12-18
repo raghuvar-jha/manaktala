@@ -5,7 +5,42 @@ import { seedData } from "@/data";
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 
 const { relatedServices } = await import("./ServicePage");
+const { serviceEquipment } =
+  await import("@/components/sections/ServiceEquipment");
 const { breadcrumbJsonLd, faqPageJsonLd } = await import("@/lib/jsonld");
+
+describe("serviceEquipment", () => {
+  // DESIGN.md §8: each service page shows its matching equipment photo.
+  test.each([
+    ["cataract-surgery", "iol-master-700.jpg"],
+    ["cataract-surgery", "cataract-surgery.jpg"],
+    ["cornea-clinic", "corneal-transplant-surgery.jpg"],
+    ["keratoconus", "corneal-topography-aberrometry.jpg"],
+    ["lasik-refractive", "corneal-topography-aberrometry.jpg"],
+    ["glaucoma", "visual-field-perimeter.jpg"],
+    ["squint", "synoptophore.jpg"],
+  ])("%s shows %s", async (slug, file) => {
+    const { cards } = await serviceEquipment(slug);
+    expect(cards.map(({ photo }) => photo.file)).toContain(
+      `/images/hospital/${file}`,
+    );
+  });
+
+  test("lists equipment whose photo can't be shown by name", async () => {
+    const { cards, others } = await serviceEquipment("refraction");
+    expect(cards).toEqual([]);
+    expect(others.map(({ slug }) => slug)).toContain(
+      "auto-refractometer-keratometer-lensometer",
+    );
+  });
+
+  test("is empty for maternity services", async () => {
+    expect(await serviceEquipment("delivery")).toEqual({
+      cards: [],
+      others: [],
+    });
+  });
+});
 
 describe("relatedServices", () => {
   const eye = seedData.services.filter((s) => s.department === "eye");

@@ -3,7 +3,7 @@
 import "./globals.css";
 
 /** Last resort when the root layout itself fails: no header or data here. */
-export default function GlobalError({ reset }: { reset: () => void }) {
+export default function GlobalError({ retry }: { retry: () => void }) {
   return (
     <html lang="en-IN">
       <body>
@@ -12,7 +12,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           <p className="mt-4">Please try again in a moment.</p>
           <button
             type="button"
-            onClick={reset}
+            onClick={() => retry()}
             className="mt-7 h-12 cursor-pointer rounded-button bg-blue-500 px-6 font-semibold text-white"
           >
             Try again

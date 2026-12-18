@@ -5,6 +5,8 @@ const schema = new Schema(
   {
     // Always "site", so the unique index allows only one document.
     key: { ...uniqueString, enum: ["site"], default: "site" },
+    name: requiredString,
+    accreditation: requiredString,
     phone: requiredString,
     whatsapp: { type: String, default: null },
     email: { type: String, default: null },
@@ -28,7 +30,7 @@ const schema = new Schema(
     stats: [
       {
         _id: false,
-        value: { type: Number, required: true },
+        value: { type: Schema.Types.Mixed, required: true },
         suffix: String,
         label: requiredString,
         from: Number,

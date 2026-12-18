@@ -7,11 +7,18 @@ type RevealProps = {
   children: ReactNode;
   /** Seconds */
   delay?: number;
+  /** Fade up the [data-reveal] descendants one after another instead. */
+  stagger?: boolean;
   className?: string;
 };
 
 /** Fades its content up once, when scrolled into view. */
-export function Reveal({ children, delay = 0, className }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  stagger = false,
+  className,
+}: RevealProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -20,7 +27,8 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
         const element = root.current;
         if (!element || !isBelowFold(element)) return;
         // Opacity only, not visibility: links inside must stay focusable.
-        gsap.from(element, {
+        gsap.from(stagger ? "[data-reveal]" : element, {
+          stagger: stagger ? 0.05 : 0,
           y: 24,
           opacity: 0,
           duration: 0.8,
@@ -31,7 +39,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
         });
       });
     },
-    { scope: root, dependencies: [delay], revertOnUpdate: true },
+    { scope: root, dependencies: [delay, stagger], revertOnUpdate: true },
   );
 
   return (

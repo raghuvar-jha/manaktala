@@ -212,6 +212,7 @@ export default function DevUiPage() {
         ))}
         <div className="flex gap-3">
           <IconTile icon={ShieldCheck} tone="award" />
+          <IconTile icon={ShieldCheck} tone="nabh" />
           <span className="rounded-card bg-blue-500 p-2">
             <IconTile icon={ShieldCheck} tone="glass" />
           </span>
@@ -230,6 +231,15 @@ export default function DevUiPage() {
           />
         ))}
         <SectionHeading align="left" tag="Our Doctors" title="Left aligned" />
+        <div className="rounded-band bg-navy-900 p-6">
+          <SectionHeading
+            onDark
+            tag="Surgical Care"
+            icon={ScanEye}
+            title="On a navy section"
+            lead="Used for surgical care."
+          />
+        </div>
       </Demo>
 
       <Demo title="Input, Select, Card">
@@ -259,7 +269,7 @@ export default function DevUiPage() {
       </Demo>
 
       <Demo title="AppointmentForm: page (pre-filled for maternity)">
-        <Card>
+        <Card className="p-5 md:p-8">
           <AppointmentForm
             variant="page"
             source="book-page"
@@ -328,12 +338,12 @@ export default function DevUiPage() {
 
       <Demo title="StatsBand">
         <StatsBand
-          title="Caring for Meerut for over 25 years"
+          title="Caring for Meerut since 2000"
           stats={[
             { value: 2000, from: 1980, label: "Year established" },
             { value: 25, suffix: "+", label: "Years of service" },
             { value: 4, label: "Specialist doctors" },
-            { value: 14, suffix: "+", label: "Eye & maternity services" },
+            { value: "NABH", label: "Accredited centre" },
           ]}
         />
       </Demo>
@@ -378,7 +388,6 @@ export default function DevUiPage() {
 
       <Demo title="FeatureItem, inside Reveal">
         <Reveal>
-          {" "}
           <div className="grid gap-6 sm:grid-cols-2">
             <FeatureItem
               icon={Microscope}
@@ -392,7 +401,7 @@ export default function DevUiPage() {
               text="Care after delivery, with a recuperation room."
             />
           </div>
-        </Reveal>{" "}
+        </Reveal>
       </Demo>
 
       <Demo title="AwardCard, FeedbackCard">

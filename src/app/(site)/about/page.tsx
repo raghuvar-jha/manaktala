@@ -5,6 +5,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Departments } from "@/components/sections/Departments";
 import { Stats } from "@/components/sections/Stats";
+import { TeamBanner } from "@/components/sections/TeamBanner";
+import { BuildingPhoto } from "@/components/media/BuildingPhoto";
 import { DoctorCard } from "@/components/ui/DoctorCard";
 import { IconTile } from "@/components/ui/IconTile";
 import { crumbsTo, PageHeader } from "@/components/ui/PageHeader";
@@ -65,6 +67,10 @@ export default async function AboutPage() {
               {team.map(({ name }) => name).join(" and ")}.
             </p>
           )}
+          <BuildingPhoto
+            sizes="(min-width: 1024px) 680px, 100vw"
+            className="mt-4 aspect-4/3 rounded-booking"
+          />
         </Reveal>
         <Reveal>
           <div className="rounded-panel border border-blue-100 bg-linear-to-br from-blue-50 to-sky p-6 md:p-8">
@@ -111,6 +117,12 @@ export default async function AboutPage() {
           </Reveal>
         </section>
       )}
+
+      <div className="container-page empty:hidden">
+        <Reveal>
+          <TeamBanner heading="h2" />
+        </Reveal>
+      </div>
 
       <Departments />
       <CtaBand />

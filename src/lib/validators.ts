@@ -8,6 +8,7 @@ import {
   PHONE_REGEX,
   SUNDAY_ERROR,
 } from "./booking";
+import { canShowPhoto } from "./photos";
 
 // No server-only imports here: forms use these schemas in the browser too.
 
@@ -37,6 +38,8 @@ const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const department = z.enum(departmentKeys);
 const icon = z.enum(iconNames);
+/** Path under public/, e.g. "/images/hospital/opd-1.jpg" */
+const photoFile = z.string().regex(/^\/images\/hospital\/[a-z0-9-]+\.jpg$/);
 
 /** Forms send "" for an empty optional field. */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -104,13 +107,36 @@ export const doctorSchema = z.object({
   ...contentFields,
 });
 
+export const facilityCategories = [
+  "patient-area",
+  "ward",
+  "emergency",
+  "service",
+  "surgical",
+] as const;
+
 export const facilitySchema = z.object({
   title: text,
   slug,
   description: text,
   icon,
+  category: z.enum(facilityCategories),
   department: z.enum([...departmentKeys, "both"]),
-  imageUrl: text.optional(),
+  /** The Photo's file */
+  photo: photoFile.nullable().default(null),
+  ...contentFields,
+});
+
+export const equipmentSchema = z.object({
+  name: text,
+  slug,
+  /** What it's for, in words a patient understands */
+  purpose: text,
+  /** The Photo's file */
+  photo: photoFile.nullable().default(null),
+  /** Slugs of the eye services it supports */
+  services: z.array(slug).default([]),
+  featured: z.boolean().default(false),
   ...contentFields,
 });
 
@@ -149,16 +175,46 @@ export const faqSchema = z.object({
   ...contentFields,
 });
 
-export const galleryItemSchema = z.object({
-  imageUrl: text,
-  alt: text,
-  category: z.enum(["hospital", "eye-ot", "maternity", "events", "awards"]),
-  ...contentFields,
-});
+export const photoCategories = [
+  "hospital",
+  "opd",
+  "diagnostics",
+  "ot",
+  "wards",
+  "services",
+  "team",
+] as const;
+
+export const peopleVisibleOptions = [
+  "none",
+  "doctor",
+  "staff",
+  "patient",
+] as const;
+
+export const photoSchema = z
+  .object({
+    file: photoFile,
+    alt: text,
+    caption: text,
+    category: z.enum(photoCategories),
+    peopleVisible: z.enum(peopleVisibleOptions),
+    /** The hospital holds written consent from everyone in the photo. */
+    consentConfirmed: z.boolean(),
+    /** CSS object-position */
+    focalPoint: text.optional(),
+    ...contentFields,
+  })
+  .refine((photo) => canShowPhoto(photo) || !photo.isPublished, {
+    path: ["isPublished"],
+    message: "A patient photo needs confirmed consent before publishing",
+  });
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:mm");
 
 export const siteSettingsSchema = z.object({
+  name: text,
+  accreditation: text,
   phone: text,
   // Null until the hospital confirms them; the UI hides what's missing.
   whatsapp: text.nullable().default(null),
@@ -171,7 +227,8 @@ export const siteSettingsSchema = z.object({
   socials: z.array(z.object({ name: text, url: z.url() })).default([]),
   stats: z.array(
     z.object({
-      value: z.number(),
+      /** A number counts up; text such as "NABH" shows as it is. */
+      value: z.number().or(text),
       suffix: text.optional(),
       label: text,
       /** Where the count-up animation starts */
@@ -184,10 +241,11 @@ export type Department = z.infer<typeof departmentSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Doctor = z.infer<typeof doctorSchema>;
 export type Facility = z.infer<typeof facilitySchema>;
+export type Equipment = z.infer<typeof equipmentSchema>;
 export type Award = z.infer<typeof awardSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
-export type GalleryItem = z.infer<typeof galleryItemSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 
 /* ----------------------------------- Forms --------------------------------- */
@@ -215,12 +273,6 @@ export const appointmentSources = [
 ] as const;
 
 export const appointmentSlots = ["morning", "afternoon"] as const;
-
-/**
- * Hidden form field that people never see. Bots fill it in, and the API then
- * pretends to accept the request without saving it.
- */
-export const HONEYPOT_FIELD = "website";
 
 const name = z.string().trim().min(2, "Enter your name").max(80);
 

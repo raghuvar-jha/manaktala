@@ -3,6 +3,7 @@ import { Users } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { TeamBanner } from "@/components/sections/TeamBanner";
 import { DoctorCard } from "@/components/ui/DoctorCard";
 import { crumbsTo, PageHeader } from "@/components/ui/PageHeader";
 import { cn } from "@/lib/cn";
@@ -47,6 +48,9 @@ export default async function DoctorsPage() {
         title="Meet our specialists"
         lead="The doctors in our eye care and maternity departments."
       />
+      <div className="container-page pt-14 empty:hidden md:pt-20">
+        <TeamBanner heading="h2" showLink={false} />
+      </div>
       {departments.map((department) => {
         const team = doctors.filter((d) => d.department === department.key);
         if (team.length === 0) return null;

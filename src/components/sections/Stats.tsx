@@ -7,7 +7,11 @@ export async function Stats() {
   return (
     <section className="container-page">
       <Reveal>
-        <StatsBand title="Caring for Meerut for over 25 years" stats={stats} />
+        <StatsBand
+          title="Caring for Meerut since 2000"
+          text="A NABH accredited, family-run eye and maternity centre in Arya Nagar."
+          stats={stats}
+        />
       </Reveal>
     </section>
   );

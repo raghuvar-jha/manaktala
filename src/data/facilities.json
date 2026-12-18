@@ -1,16 +1,64 @@
 [
   {
-    "title": "Ophthalmic surgical suite",
-    "slug": "ophthalmic-surgical-suite",
+    "title": "Operation Theatre",
+    "slug": "operation-theatre",
     "description": "Operation theatre for eye surgery.",
     "icon": "ScanEye",
-    "department": "eye"
+    "category": "surgical",
+    "department": "eye",
+    "photo": "/images/hospital/operation-theatre.jpg"
+  },
+  {
+    "title": "Eye diagnostics",
+    "slug": "eye-diagnostics",
+    "description": "OCT, fundus photography, visual fields and eye pressure (IOP) measurement.",
+    "icon": "Microscope",
+    "category": "service",
+    "department": "eye",
+    "photo": "/images/hospital/oct-fundus-photo.jpg"
+  },
+  {
+    "title": "OPD consultation rooms",
+    "slug": "opd-consultation-rooms",
+    "description": "Three consultation rooms: OPD-1, OPD-2 and OPD-3.",
+    "icon": "Eye",
+    "category": "patient-area",
+    "department": "eye",
+    "photo": "/images/hospital/opd-1.jpg"
+  },
+  {
+    "title": "Refraction Room",
+    "slug": "refraction-room",
+    "description": "Testing for your glasses power.",
+    "icon": "Glasses",
+    "category": "patient-area",
+    "department": "eye",
+    "photo": "/images/hospital/refraction-room.jpg"
+  },
+  {
+    "title": "Investigation Room",
+    "slug": "investigation-room",
+    "description": "Eye tests and scans.",
+    "icon": "Microscope",
+    "category": "patient-area",
+    "department": "eye",
+    "photo": "/images/hospital/investigation-room.jpg"
+  },
+  {
+    "title": "Optical Shop",
+    "slug": "optical-shop",
+    "description": "Spectacles and frames on site.",
+    "icon": "Glasses",
+    "category": "service",
+    "department": "eye",
+    "photo": "/images/hospital/optical-shop.jpg"
   },
   {
     "title": "Labour and delivery room",
     "slug": "labour-delivery-room",
     "description": "On site at our hospital.",
     "icon": "Baby",
+    "category": "ward",
     "department": "maternity"
   },
   {
@@ -18,13 +66,79 @@
     "slug": "recuperation-room",
     "description": "Postnatal room for care after delivery.",
     "icon": "BedDouble",
+    "category": "ward",
     "department": "maternity"
   },
   {
-    "title": "Eye diagnostics",
-    "slug": "eye-diagnostics",
-    "description": "OCT, fundus photography, visual fields and eye pressure (IOP) measurement.",
-    "icon": "Microscope",
-    "department": "eye"
+    "title": "Reception & Registration",
+    "slug": "reception-registration",
+    "description": "Registration at the front desk.",
+    "icon": "HandHeart",
+    "category": "patient-area",
+    "department": "both",
+    "photo": "/images/hospital/reception-registration.jpg"
+  },
+  {
+    "title": "OPD Waiting Areas",
+    "slug": "opd-waiting-areas",
+    "description": "Two waiting areas with seating.",
+    "icon": "HandHeart",
+    "category": "patient-area",
+    "department": "both",
+    "photo": "/images/hospital/opd-waiting-area-2.jpg"
+  },
+  {
+    "title": "Private Ward",
+    "slug": "private-ward",
+    "description": "A private ward for in-patients.",
+    "icon": "BedDouble",
+    "category": "ward",
+    "department": "both",
+    "photo": "/images/hospital/private-ward.jpg"
+  },
+  {
+    "title": "General Ward",
+    "slug": "general-ward",
+    "description": "Shared ward with curtained beds.",
+    "icon": "BedDouble",
+    "category": "ward",
+    "department": "both",
+    "photo": "/images/hospital/general-ward.jpg"
+  },
+  {
+    "title": "Emergency Bed",
+    "slug": "emergency-bed",
+    "description": "Our emergency bed.",
+    "icon": "HeartPulse",
+    "category": "emergency",
+    "department": "both",
+    "photo": "/images/hospital/emergency-bed.jpg"
+  },
+  {
+    "title": "Emergency Crash Cart",
+    "slug": "emergency-crash-cart",
+    "description": "Emergency equipment on a mobile cart.",
+    "icon": "HeartPulse",
+    "category": "emergency",
+    "department": "both",
+    "photo": "/images/hospital/emergency-crash-cart.jpg"
+  },
+  {
+    "title": "Pharmacy",
+    "slug": "pharmacy",
+    "description": "Medicines available on site.",
+    "icon": "HandHeart",
+    "category": "service",
+    "department": "both",
+    "photo": "/images/hospital/pharmacy.jpg"
+  },
+  {
+    "title": "Pathology Collection",
+    "slug": "pathology-collection",
+    "description": "Sample collection for lab tests.",
+    "icon": "Droplet",
+    "category": "service",
+    "department": "both",
+    "photo": "/images/hospital/sample-collection-pathology.jpg"
   }
 ]

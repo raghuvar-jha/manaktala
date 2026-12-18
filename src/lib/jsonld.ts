@@ -49,6 +49,9 @@ export function hospitalJsonLd(settings: SiteSettings, doctors: Doctor[]) {
     "@type": ["Hospital", "MedicalClinic"],
     "@id": HOSPITAL_ID,
     name: SITE_NAME,
+    // The NABH certificate number is unknown, so there's no hasCredential yet.
+    description: `${settings.accreditation}. Family-run eye and maternity centre in Arya Nagar, Meerut.`,
+    image: `${SITE_URL}/images/hospital/building-exterior.jpg`,
     url: SITE_URL,
     telephone: settings.phone,
     email: settings.email ?? undefined,

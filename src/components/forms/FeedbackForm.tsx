@@ -9,7 +9,8 @@ import { CircleCheck, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { controlStyles } from "@/components/ui/Input";
 import { cn } from "@/lib/cn";
-import { feedbackSchema, HONEYPOT_FIELD } from "@/lib/validators";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
+import { feedbackSchema } from "@/lib/validators";
 import { Field, Honeypot, readHoneypot, SelectWrap } from "./fields";
 
 type FormOutput = z.output<typeof feedbackSchema>;
