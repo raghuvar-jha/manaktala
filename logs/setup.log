@@ -1,0 +1,25 @@
+The Setup phase is finished: P0–P2 were already done and committed, and I checked and committed P3 and P4. The code for both was already in the repo, so I wrote no new site code.
+
+| Prompt | Result |
+|---|---|
+| P0, P1, P2 | Skipped, already ticked |
+| P3: layout shell | Already ticked but not committed. I committed it with the pending footer change, which gives footer links 48px tap targets on tablets (`afe3076`) |
+| P4: motion helpers | `gsap.ts`, `Reveal` and `CountUp` already met the spec. I ticked the box and committed (`6b85ba3`) |
+
+**Checks**
+- Build, lint, typecheck and all 103 tests pass. I ran them once for both prompts, because only the P4 tick in `docs/PLAN.md` changed afterwards.
+- **Layout:** I checked the home page in Chrome at 360, 375, 768 and 1440. Nothing overflows sideways, and the header, mobile menu, About dropdown, footer and mobile Call/Book bar all work.
+- **Motion:** 2000 counts up from 1980, and every section appears on scroll. With reduced motion or JavaScript off, the final content shows straight away. There were no page errors.
+
+**Hidden until the hospital confirms**
+- **WhatsApp:** the mobile bar shows only Call and Book until they confirm +91 94560 40399 is on WhatsApp.
+- **Email:** it's left out of the top bar and footer until they choose the primary address.
+
+**Still open in Phase 0 (for you)**
+- Set up MongoDB Atlas, `.env.local`, and GitHub/Vercel previews.
+- Copy any extra facts from the old site's inner pages into `docs/CONTENT.md`.
+- Send the hospital the "Assets needed" list and open questions.
+
+`logs/` comes from `run-all-phases.sh`, so I left it uncommitted. You may want to add it to `.gitignore`.
+
+PHASE DONE

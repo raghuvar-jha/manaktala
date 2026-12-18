@@ -1,0 +1,26 @@
+P5 is finished and committed as `ba77440`, but **the seed script hasn't been run against a real database** because `MONGODB_URI` isn't set. Build, lint, typecheck and all 107 tests pass. Until a database is connected, the site uses the JSON files in `src/data/`.
+
+Most of P5 was already in the repo, so I checked it against the spec and filled the gaps:
+- **Equipment:** added the model, a 12-item `equipment.json`, seeding and a `getEquipment()` getter.
+- **Facilities:** the list grew from 4 to 16 entries, now with categories and photos. I renamed "Ophthalmic surgical suite", which isn't in `CONTENT.md`, to "Operation Theatre".
+- **Settings:** added the hospital name and NABH status.
+- **Photo consent:** the new getters drop any photo that lacks consent. No built page contains a patient photo, and the maternity page shows no facility photos.
+
+**Skipped or hidden until the hospital confirms (⚠/❌)**
+
+| Area | Items |
+|---|---|
+| Contact | Primary email, WhatsApp, Google Maps link, hospital social pages, 24×7 or emergency cover |
+| NABH | Certificate number, validity, logo permission |
+| Doctors | Qualifications for all four; experience for everyone except Dr. Karan |
+| Services | IVF & Fertility and Neonatology are hidden; Squint and Refraction show without details; normal/C-section isn't stated |
+| Facilities | Maternity photos, Dr Lal PathLabs wording (shown as "Pathology Collection"), staff photo approval |
+| Other | Hospital-wide surgery numbers, other awards, testimonials, FAQs |
+
+Photos showing staff (reception, refraction room, optical shop, pharmacy, pathology) were already public, and `/facilities` now shows them too. Get those staff members' approval before launch.
+
+**Still to do**
+- Set `MONGODB_URI` and run `npm run seed` twice; the second run should add nothing. I added this to `docs/PLAN.md`.
+- Check `/facilities` and `/eye-care` on a phone. They now show more photo tiles, and I haven't looked at them in a browser.
+
+PHASE DONE
