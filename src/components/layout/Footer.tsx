@@ -8,7 +8,7 @@ import { FooterSection } from "./FooterSection";
 import { Logo } from "./Logo";
 
 const linkStyles =
-  "flex min-h-12 items-center transition-colors hover:text-white md:min-h-8";
+  "flex min-h-12 items-center transition-colors hover:text-white lg:min-h-8";
 
 export async function Footer() {
   const settings = await getSettings();
