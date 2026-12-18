@@ -27,7 +27,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 
 ## Phase 3 — Home page (Days 6–8)
 - [x] Hero with the real building photo + NABH pill + floating cards
-- [ ] BookingBar (static shell)
+- [x] BookingBar (static shell)
 - [ ] Quick actions, Departments, Stats band
 - [ ] Doctors grid / carousel
 - [x] Team photo banner
