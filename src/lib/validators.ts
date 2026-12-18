@@ -8,6 +8,7 @@ import {
   PHONE_REGEX,
   SUNDAY_ERROR,
 } from "./booking";
+import { canShowPhoto } from "./photos";
 
 // No server-only imports here: forms use these schemas in the browser too.
 
@@ -149,12 +150,41 @@ export const faqSchema = z.object({
   ...contentFields,
 });
 
-export const galleryItemSchema = z.object({
-  imageUrl: text,
-  alt: text,
-  category: z.enum(["hospital", "eye-ot", "maternity", "events", "awards"]),
-  ...contentFields,
-});
+export const photoCategories = [
+  "hospital",
+  "opd",
+  "diagnostics",
+  "ot",
+  "wards",
+  "services",
+  "team",
+] as const;
+
+export const peopleVisibleOptions = [
+  "none",
+  "doctor",
+  "staff",
+  "patient",
+] as const;
+
+export const photoSchema = z
+  .object({
+    /** Path under public/, e.g. "/images/hospital/opd-1.jpg" */
+    file: z.string().regex(/^\/images\/hospital\/[a-z0-9-]+\.jpg$/),
+    alt: text,
+    caption: text,
+    category: z.enum(photoCategories),
+    peopleVisible: z.enum(peopleVisibleOptions),
+    /** The hospital holds written consent from everyone in the photo. */
+    consentConfirmed: z.boolean(),
+    /** CSS object-position */
+    focalPoint: text.optional(),
+    ...contentFields,
+  })
+  .refine((photo) => canShowPhoto(photo) || !photo.isPublished, {
+    path: ["isPublished"],
+    message: "A patient photo needs confirmed consent before publishing",
+  });
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:mm");
 
@@ -171,7 +201,8 @@ export const siteSettingsSchema = z.object({
   socials: z.array(z.object({ name: text, url: z.url() })).default([]),
   stats: z.array(
     z.object({
-      value: z.number(),
+      /** A number counts up; text such as "NABH" shows as it is. */
+      value: z.number().or(text),
       suffix: text.optional(),
       label: text,
       /** Where the count-up animation starts */
@@ -187,7 +218,7 @@ export type Facility = z.infer<typeof facilitySchema>;
 export type Award = z.infer<typeof awardSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
-export type GalleryItem = z.infer<typeof galleryItemSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 
 /* ----------------------------------- Forms --------------------------------- */

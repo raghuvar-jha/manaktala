@@ -3,48 +3,52 @@
 Tick boxes as you go. Each phase ends deployable. Build and check every UI task at 375px first.
 
 ## Phase 0 — Setup (Day 1)
-- [x] Next.js app (TS strict, App Router, Tailwind v4, ESLint, `src/`, `@/*`)
-- [x] Deps: `mongoose zod react-hook-form @hookform/resolvers gsap @gsap/react lucide-react clsx tailwind-merge next-auth bcryptjs resend`
-- [x] Dev deps: `vitest tsx prettier prettier-plugin-tailwindcss`
-- [x] Scripts: `typecheck`, `test`, `seed`
+- [ ] Next.js app (TS strict, App Router, Tailwind v4, ESLint, `src/`, `@/*`)
+- [ ] Deps: `mongoose zod react-hook-form @hookform/resolvers gsap @gsap/react lucide-react clsx tailwind-merge next-auth bcryptjs resend`
+- [ ] Dev deps: `vitest tsx prettier prettier-plugin-tailwindcss`
+- [ ] Scripts: `typecheck`, `test`, `seed`
 - [ ] MongoDB Atlas + `.env.local`; GitHub + Vercel previews
 - [ ] Open the old inner pages (/team/, /about-us/, /maternity, /awards/, /faqs-feedback/, /happy-patients/) in a browser and copy any extra facts into `docs/CONTENT.md`
 - [ ] Send the hospital the "Assets needed" list (CONTENT.md §12) and the open questions below
 
 ## Phase 1 — Design system & layout (Days 2–3)
-- [x] Tokens, fonts (DESIGN.md §2–4)
-- [x] UI primitives + department accent prop (DESIGN.md §5)
-- [x] TopBar, Header, MobileNav, Footer, MobileCtaBar
-- [x] `/dev/ui` playground
-- [x] GSAP helpers: Reveal, CountUp
+- [ ] Tokens, fonts (DESIGN.md §2–4)
+- [ ] UI primitives + department accent prop (DESIGN.md §5)
+- [ ] TopBar, Header, MobileNav, Footer, MobileCtaBar
+- [ ] `/dev/ui` playground
+- [ ] GSAP helpers: Reveal, CountUp
 
 ## Phase 2 — Data (Days 4–5)
-- [x] Models + Zod schemas (SPEC.md §4)
-- [x] Seed JSON from CONTENT.md: departments, 17 services, 4 doctors, facilities, 2 awards, settings (no testimonials, no invented FAQs)
+- [ ] Models + Zod schemas (SPEC.md §4), incl. Equipment and Photo
+- [x] photos.json from CONTENT.md §13 (alt, caption, category, peopleVisible, consentConfirmed=false)
+- [ ] Seed JSON from CONTENT.md: departments, 17 services, 4 doctors, facilities, 2 awards, settings (no testimonials, no invented FAQs)
 - [ ] `scripts/seed.ts` (idempotent), `lib/queries.ts`
 
 ## Phase 3 — Home page (Days 6–8)
-- [x] HospitalIllustration (port SVG) + floating cards + hero
-- [x] BookingBar (static shell)
-- [x] Quick actions, Departments, Stats band
-- [x] Doctors grid / carousel
-- [x] Why Manaktala (collage + features)
-- [x] Awards + feedback card
-- [x] Visit us (map embed lazy-loaded), CTA band
+- [x] Hero with the real building photo + NABH pill + floating cards
+- [ ] BookingBar (static shell)
+- [ ] Quick actions, Departments, Stats band
+- [ ] Doctors grid / carousel
+- [x] Team photo banner
+- [x] Advanced diagnostics (8 equipment photo cards + chips)
+- [x] Surgical care (OT photo grid, navy)
+- [x] Hospital facilities (12 photo cards)
+- [ ] Awards + feedback card
+- [ ] Visit us (map embed lazy-loaded), CTA band
 - [ ] Motion; compare with `home-full.jpg` at all widths
 
 ## Phase 4 — Appointments (Days 9–10)
-- [x] AppointmentForm variants: bar, sheet (mobile), page
-- [x] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
-- [x] Success/error states, analytics
-- [x] Pre-fill from doctor / service / department links
+- [ ] AppointmentForm variants: bar, sheet (mobile), page
+- [ ] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
+- [ ] Success/error states, analytics
+- [ ] Pre-fill from doctor / service / department links
 
 ## Phase 5 — Inner pages (Days 11–14)
-- [x] `/eye-care`, `/maternity` department pages
-- [x] `/eye-care/[slug]`, `/maternity/[slug]` service pages
-- [x] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
-- [x] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
-- [x] `/privacy-policy`, `/disclaimer`, not-found, error
+- [ ] `/eye-care`, `/maternity` department pages
+- [ ] `/eye-care/[slug]`, `/maternity/[slug]` service pages
+- [ ] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
+- [ ] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
+- [ ] `/privacy-policy`, `/disclaimer`, not-found, error
 
 ## Phase 6 — Admin (Days 15–17)
 - [ ] Auth + guard + admin seed
@@ -61,9 +65,9 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [ ] Domain, analytics, Search Console, Google Business Profile updated with the same NAP
 
 ## Open questions for the hospital
-1. Official name: "Eye & Maternity **Home**" or "**Hospital**"?
+1. ~~Official name~~ → **Manaktala Eye & Maternity Home** (confirmed). ~~Address~~ → **110 Arya Nagar, Sardhana Road, Kanker Khera** (confirmed). NABH accredited (confirmed): need certificate number, validity and logo permission.
 2. Primary email: info@manaktalahospital.in or manaktalahospital@gmail.com?
-3. Address to show: 110 Arya Nagar, Kanker Khera, or Tulsi Colony, Arya Nagar (or both as address + landmark)?
+3. Original full-resolution photos (the PDF copies are small), plus maternity photos (labour room, delivery suite, postnatal room).
 4. Is +91 94560 40399 on WhatsApp?
 5. 24×7 maternity / emergency cover? (Only shown if confirmed.)
 6. Qualifications and photos for all four doctors?
@@ -72,3 +76,6 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 9. Hospital-wide numbers they'd like shown?
 10. Do they have their own social pages, or should we use Dr. Karan's?
 11. Should appointments go to one inbox or one per department?
+12. Written consent for photos showing patients or staff (CONTENT.md §13)?
+13. Individual doctor portraits, and who is who in the team photo?
+14. How to describe the Dr Lal PathLabs collection centre?

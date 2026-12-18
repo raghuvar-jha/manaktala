@@ -7,7 +7,7 @@ export { DoctorModel } from "./Doctor";
 export { FacilityModel } from "./Facility";
 export { FaqModel } from "./Faq";
 export { FeedbackModel } from "./Feedback";
-export { GalleryItemModel } from "./GalleryItem";
+export { PhotoModel } from "./Photo";
 export { ServiceModel } from "./Service";
 export { SiteSettingsModel } from "./SiteSettings";
 export { TestimonialModel } from "./Testimonial";

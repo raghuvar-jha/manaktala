@@ -23,8 +23,8 @@ Patients (eye care: often older or booking for parents; maternity: expectant mot
 | `/maternity/[slug]` | Maternity service page | `Service` |
 | `/doctors` | All doctors | `Doctor` |
 | `/doctors/[slug]` | Doctor profile | `Doctor` |
-| `/facilities` | OT, labour room, recovery, diagnostics | `Facility` |
-| `/gallery` | Photos | `GalleryItem` |
+| `/facilities` | Diagnostics, OT, wards, emergency, pharmacy, optical, pathology | `Facility`, `Equipment`, `Photo` |
+| `/gallery` | Photos | `Photo` |
 | `/awards` | Awards | `Award` |
 | `/faqs` | FAQs by department + feedback form | `Faq`, `Feedback` |
 | `/contact` | Address, timings, map, contact form | `SiteSettings` |
@@ -66,13 +66,14 @@ All with `timestamps`. Content models have `isPublished` and `order`.
 **Appointment** `{ name, phone /* /^[6-9]\d{9}$/ */, email?, department, doctor?: ObjectId|null /* "Any available" */, service?: ObjectId|null, preferredDate /* Mon–Sat only, today..+60d */, preferredSlot?: "morning"|"afternoon", message? (max 500, optional), consent: true, status: "new"|"contacted"|"confirmed"|"completed"|"cancelled"|"no-show", notes?, source: "booking-bar"|"doctor-card"|"service-page"|"book-page"|"contact", utm? }`
 Indexes: `{status:1, createdAt:-1}`, `{department:1, preferredDate:1}`, `{phone:1}`.
 
-**Facility** `{ title, slug, description, icon, department?: "eye"|"maternity"|"both", imageUrl?, order }`
+**Facility** `{ title, slug, description, category: "patient-area"|"ward"|"emergency"|"service"|"surgical", department?: "eye"|"maternity"|"both", photo?: ObjectId<Photo>, order }`
+**Equipment** `{ name, slug, purpose /* patient-friendly line */, photo?: ObjectId<Photo>, services: string[] /* service slugs it supports */, featured: boolean, order }`
+**Photo** `{ file /* /images/hospital/xxx.jpg */, alt, caption, category: "hospital"|"opd"|"diagnostics"|"ot"|"wards"|"services"|"team", peopleVisible: "none"|"doctor"|"staff"|"patient", consentConfirmed: boolean, isPublished /* auto false if peopleVisible=patient and !consentConfirmed */, focalPoint?: string /* CSS object-position */ }`
 **Award** `{ title, organisation?, year?, description?, recipient: ObjectId<Doctor>, imageUrl? }`
 **Testimonial** `{ name, department, treatment?, rating, quote, consentOnFile: boolean, ... }` publishable only with consent
 **Faq** `{ question, answer, department: "eye"|"maternity"|"general", needsReview: boolean }`
 **Feedback** `{ name, phone?, email?, department?, rating?, message, status }`
-**GalleryItem** `{ imageUrl, alt, category: "hospital"|"eye-ot"|"maternity"|"events"|"awards" }`
-**SiteSettings** (single) `{ phone, whatsapp?, email, address, addressLandmark?, mapUrl?, opdHours: {days, open, close}[], socials?, stats: {value, suffix?, label}[] }`
+**SiteSettings** (single) `{ name: "Manaktala Eye & Maternity Home", accreditation: "NABH Accredited Centre", phone, whatsapp?, email, address, addressLandmark?, mapUrl?, opdHours: {days, open, close}[], socials?, stats: {value, suffix?, label}[] }`
 **AdminUser** `{ email, passwordHash, name, role: "admin"|"staff" }`
 
 ## 5. Appointment flow
@@ -87,14 +88,19 @@ Auth.js credentials + bcrypt; middleware guards `/admin/**`. Appointments table 
 
 ## 7. SEO
 - Titles: `Cataract Surgery in Meerut | Manaktala Eye & Maternity Home`, `Maternity Hospital in Arya Nagar, Meerut | Manaktala`.
-- JSON-LD: `Hospital` (also `MedicalClinic`) with address, phone, `openingHoursSpecification` (Mon–Fri 09:00–17:00, Sat 10:00–17:00), `medicalSpecialty: ["Ophthalmology","Obstetrics","Gynecology"]`, `foundingDate: "2000"`; `Physician` per doctor; `MedicalProcedure` per service; `FAQPage`; `BreadcrumbList`.
+- JSON-LD: `Hospital` (also `MedicalClinic`) with name "Manaktala Eye & Maternity Home", address "110 Arya Nagar, Sardhana Road, Kanker Khera, Meerut 250001", `image` (building photo), `hasCredential`/description mentioning NABH accreditation, phone, `openingHoursSpecification` (Mon–Fri 09:00–17:00, Sat 10:00–17:00), `medicalSpecialty: ["Ophthalmology","Obstetrics","Gynecology"]`, `foundingDate: "2000"`; `Physician` per doctor; `MedicalProcedure` per service; `FAQPage`; `BreadcrumbList`.
 - sitemap, robots (disallow /admin, /api), OG images per department.
 - Fix the old title typo ("Ophthalmologist"); avoid "Best" in titles.
-- Use one address and one email everywhere (NAP consistency for Google).
+- Use one name, one address and one email everywhere (NAP consistency for Google): Manaktala Eye & Maternity Home, 110 Arya Nagar, Sardhana Road, Kanker Khera, Meerut 250001.
+
+### Images
+- Source photos live in `public/images/hospital/` (JPG). `next/image` serves AVIF/WebP. Hero `priority`; everything else lazy.
+- Every `<Image>` has fixed width/height or `fill` inside an aspect-ratio box (no CLS).
+- Photos with `peopleVisible: "patient"` and no confirmed consent are never rendered on public pages.
 
 ## 8. Mobile-first & performance
 - Every component built mobile-first (DESIGN.md §7, §10).
-- Budgets (mid-range Android, 4G): LCP < 2.5s · INP < 200ms · CLS < 0.05 · first-load JS < 170 KB gz. The hero SVG is inline and light (< 15 KB), so it can be the LCP element.
+- Budgets (mid-range Android, 4G): LCP < 2.5s · INP < 200ms · CLS < 0.05 · first-load JS < 170 KB gz. The hero photo is the LCP element: keep the served file < 120 KB (AVIF/WebP) and preload it with `priority`.
 - Booking form: 16px inputs, `autocomplete="name"`, `autocomplete="tel"` + `inputmode="numeric"`, native date input.
 - MobileCtaBar on all public pages below `md`. PWA manifest (theme `#1D6FE0`).
 

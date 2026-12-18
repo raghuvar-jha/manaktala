@@ -1,5 +1,6 @@
 import { Users } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { TeamBanner } from "@/components/sections/TeamBanner";
 import { DoctorCard } from "@/components/ui/DoctorCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
@@ -12,7 +13,7 @@ type DoctorsGridProps = {
   className?: string;
 };
 
-/** A swipeable carousel below lg, four columns above. */
+/** A swipeable carousel below lg, four columns above. All doctors: team photo first. */
 export async function DoctorsGrid({
   department,
   className,
@@ -45,7 +46,12 @@ export async function DoctorsGrid({
           {...heading}
         />
       </Reveal>
-      <Reveal className="mt-10 lg:mt-14">
+      {!department && (
+        <Reveal className="mt-10 lg:mt-14">
+          <TeamBanner />
+        </Reveal>
+      )}
+      <Reveal className={department ? "mt-10 lg:mt-14" : "mt-7"}>
         {/* Bleeds to the screen edge; the padding keeps card shadows unclipped. */}
         <ul
           className={cn(
@@ -57,7 +63,8 @@ export async function DoctorsGrid({
           )}
         >
           {doctors.map((doctor) => {
-            const department = departments.find(
+            // Not "department": that would shadow the prop used for the width.
+            const own = departments.find(
               ({ key }) => key === doctor.department,
             );
             return (
@@ -71,9 +78,9 @@ export async function DoctorsGrid({
                 <DoctorCard
                   department={doctor.department}
                   name={doctor.name}
-                  departmentLabel={department?.name ?? ""}
+                  departmentLabel={own?.name ?? ""}
                   role={doctor.role}
-                  status={department && `${department.shortName} OPD`}
+                  status={own && `${own.shortName} OPD`}
                   stats={doctor.stats}
                   photoUrl={doctor.photoUrl}
                   profileHref={`/doctors/${doctor.slug}`}

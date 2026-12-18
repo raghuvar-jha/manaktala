@@ -2,25 +2,36 @@ import { CalendarCheck, ShieldCheck, Stethoscope } from "lucide-react";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { FloatingCards } from "@/components/hero/FloatingCards";
 import { HeroIntro } from "@/components/hero/HeroIntro";
-import { HospitalIllustration } from "@/components/hero/HospitalIllustration";
+import { HeroPhoto } from "@/components/hero/HeroPhoto";
+import { NabhBadge } from "@/components/hero/NabhBadge";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
-import { getBookingOptions, getDoctors, getSettings } from "@/lib/queries";
+import {
+  getBookingOptions,
+  getDoctors,
+  getPhotos,
+  getSettings,
+} from "@/lib/queries";
+import { pickPhotos } from "@/lib/photos";
 
 export async function Hero() {
-  const [doctors, { phone, whatsapp, opdHours }, options] = await Promise.all([
-    getDoctors(),
-    getSettings(),
-    getBookingOptions(),
-  ]);
+  const [doctors, { address, phone, whatsapp, opdHours }, options, photos] =
+    await Promise.all([
+      getDoctors(),
+      getSettings(),
+      getBookingOptions(),
+      getPhotos({ category: "hospital" }),
+    ]);
+  const [building] = pickPhotos(photos, [{ file: "building-exterior.jpg" }]);
   return (
     <HeroIntro>
       <section className="overflow-x-clip bg-linear-to-b from-sky to-white">
         {/* One column in source order, then text and CTAs beside the panel. */}
-        <div className="container-page grid gap-y-9 pt-8 pb-10 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:pt-14 lg:pb-[120px] xl:gap-x-12">
+        <div className="container-page grid gap-y-9 pt-8 pb-10 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:pt-14 lg:pb-[120px] xl:grid-cols-[minmax(0,1fr)_634px] xl:gap-x-12">
           <div>
-            <div data-hero="text">
+            <div data-hero="text" className="flex flex-wrap gap-2.5">
+              <NabhBadge />
               <Tag icon={ShieldCheck}>Trusted in Meerut since 2000</Tag>
             </div>
             <h1
@@ -34,17 +45,20 @@ export async function Hero() {
               data-hero="text"
               className="mt-5 max-w-[510px] text-ink/85 lg:text-[17.5px]"
             >
-              A family-run hospital in Arya Nagar, Meerut, with eye specialists
-              and maternity care for your vision and your growing family.
+              Manaktala Eye & Maternity Home is a NABH accredited, family-run
+              centre that brings eye specialists and maternity care together,
+              for your vision and your growing family.
             </p>
           </div>
 
-          <div className="relative my-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-5 lg:mb-0">
+          <div className="relative w-full max-w-[680px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-5 lg:mb-0">
             <div
               data-hero="panel"
-              className="aspect-4/3 overflow-hidden rounded-band shadow-float lg:aspect-[634/560] lg:rounded-hero"
+              className="relative aspect-4/3 overflow-hidden rounded-band bg-blue-50 shadow-float lg:aspect-[634/560] lg:rounded-hero"
             >
-              <HospitalIllustration className="size-full" />
+              {building && (
+                <HeroPhoto photo={building.photo} address={address} />
+              )}
             </div>
             <FloatingCards />
           </div>

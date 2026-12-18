@@ -1,0 +1,271 @@
+[
+  {
+    "file": "/images/hospital/building-exterior.jpg",
+    "alt": "Manaktala Eye & Maternity Home building with its name board, Arya Nagar, Meerut",
+    "caption": "Our building in Arya Nagar",
+    "category": "hospital",
+    "peopleVisible": "none",
+    "consentConfirmed": false,
+    "focalPoint": "40% 35%"
+  },
+  {
+    "file": "/images/hospital/team-of-doctors.jpg",
+    "alt": "The four doctors of Manaktala Eye & Maternity Home standing together",
+    "caption": "Our doctors",
+    "category": "team",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false,
+    "focalPoint": "center"
+  },
+  {
+    "file": "/images/hospital/reception-registration.jpg",
+    "alt": "Reception and registration desk with two staff members",
+    "caption": "Reception & Registration",
+    "category": "hospital",
+    "peopleVisible": "staff",
+    "consentConfirmed": false,
+    "focalPoint": "center 30%"
+  },
+  {
+    "file": "/images/hospital/opd-waiting-area-1.jpg",
+    "alt": "Patients seated in an OPD waiting area",
+    "caption": "OPD Waiting Area",
+    "category": "hospital",
+    "peopleVisible": "patient",
+    "consentConfirmed": false,
+    "isPublished": false
+  },
+  {
+    "file": "/images/hospital/opd-waiting-area-2.jpg",
+    "alt": "Empty OPD waiting area with rows of metal chairs",
+    "caption": "OPD Waiting Area",
+    "category": "hospital",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/entrance.jpg",
+    "alt": "Entrance corridor with a patient near the reception desk",
+    "caption": "Entrance",
+    "category": "hospital",
+    "peopleVisible": "patient",
+    "consentConfirmed": false,
+    "isPublished": false
+  },
+  {
+    "file": "/images/hospital/opd-1.jpg",
+    "alt": "OPD-1 consultation room with a desk and eye examination chair",
+    "caption": "OPD-1",
+    "category": "opd",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/opd-2.jpg",
+    "alt": "A doctor at the desk in OPD-2, with a slit lamp beside the desk",
+    "caption": "OPD-2",
+    "category": "opd",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false,
+    "focalPoint": "20% 40%"
+  },
+  {
+    "file": "/images/hospital/opd-3.jpg",
+    "alt": "OPD-3 consultation room with a blue eye examination chair",
+    "caption": "OPD-3",
+    "category": "opd",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/slit-lamp-imaging.jpg",
+    "alt": "A doctor examining a patient's eye at the slit lamp, with the image on a screen",
+    "caption": "Slit Lamp with Imaging System",
+    "category": "diagnostics",
+    "peopleVisible": "patient",
+    "consentConfirmed": false,
+    "isPublished": false
+  },
+  {
+    "file": "/images/hospital/auto-refractometer-keratometer.jpg",
+    "alt": "A staff member testing a patient at the auto-refractometer",
+    "caption": "Auto-Refractometer & Auto-Keratometer",
+    "category": "diagnostics",
+    "peopleVisible": "patient",
+    "consentConfirmed": false,
+    "isPublished": false
+  },
+  {
+    "file": "/images/hospital/refraction-room.jpg",
+    "alt": "Refraction room with a vision chart and a staff member seated",
+    "caption": "Refraction Room",
+    "category": "opd",
+    "peopleVisible": "staff",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/optical-shop.jpg",
+    "alt": "Optical shop with spectacle frames on display and a staff member at the counter",
+    "caption": "Optical Shop",
+    "category": "services",
+    "peopleVisible": "staff",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/oct-fundus-photo.jpg",
+    "alt": "OCT and fundus camera for scans and photos of the retina",
+    "caption": "OCT & Fundus Photo",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/iol-master-700.jpg",
+    "alt": "IOL Master 700 optical biometer",
+    "caption": "IOL Master 700",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/corneal-topography-aberrometry.jpg",
+    "alt": "Corneal topography and aberrometry machine beside a computer",
+    "caption": "Corneal Topography & Aberrometry",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/visual-field-perimeter.jpg",
+    "alt": "Visual field perimeter used to test side vision",
+    "caption": "Visual Field Perimeter",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/synoptophore.jpg",
+    "alt": "Synoptophore used to assess squint and binocular vision",
+    "caption": "Synoptophore",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/investigation-room.jpg",
+    "alt": "Investigation room with eye testing equipment and a desk",
+    "caption": "Investigation Room",
+    "category": "opd",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/a-scan.jpg",
+    "alt": "A-scan ultrasound unit for measuring eye length",
+    "caption": "A-Scan Ultrasound",
+    "category": "diagnostics",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/yag-laser.jpg",
+    "alt": "A doctor seated at the YAG laser machine",
+    "caption": "YAG Laser",
+    "category": "diagnostics",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false,
+    "focalPoint": "70% center"
+  },
+  {
+    "file": "/images/hospital/emergency-crash-cart.jpg",
+    "alt": "Emergency crash cart with a monitor, drawers and oxygen cylinders",
+    "caption": "Emergency Crash Cart",
+    "category": "wards",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/emergency-bed.jpg",
+    "alt": "Emergency bed with a blue sheet beside a window",
+    "caption": "Emergency Bed",
+    "category": "wards",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/private-ward.jpg",
+    "alt": "Private ward with a patient bed and a second bed along the wall",
+    "caption": "Private Ward",
+    "category": "wards",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/general-ward.jpg",
+    "alt": "General ward with beds on both sides and curtains between them",
+    "caption": "General Ward",
+    "category": "wards",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/operation-theatre.jpg",
+    "alt": "Operation theatre during surgery, with the patient fully covered",
+    "caption": "Operation Theatre",
+    "category": "ot",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/cataract-surgery.jpg",
+    "alt": "A surgeon at the operating microscope with the cataract surgery shown live on a screen",
+    "caption": "Cataract Surgery",
+    "category": "ot",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false,
+    "focalPoint": "center 25%"
+  },
+  {
+    "file": "/images/hospital/corneal-transplant-surgery.jpg",
+    "alt": "A surgeon performing a corneal transplant, shown live on a screen",
+    "caption": "Corneal Transplantation",
+    "category": "ot",
+    "peopleVisible": "doctor",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/surgery-recording-system.jpg",
+    "alt": "Camera mounted on the operating microscope to record surgery",
+    "caption": "Surgery Recording System",
+    "category": "ot",
+    "peopleVisible": "none",
+    "consentConfirmed": false
+  },
+  {
+    "file": "/images/hospital/pharmacy.jpg",
+    "alt": "Pharmacy counter with a staff member",
+    "caption": "Pharmacy",
+    "category": "services",
+    "peopleVisible": "staff",
+    "consentConfirmed": false,
+    "focalPoint": "center 30%"
+  },
+  {
+    "file": "/images/hospital/sample-collection-pathology.jpg",
+    "alt": "Sample collection counter for lab tests",
+    "caption": "Pathology Collection",
+    "category": "services",
+    "peopleVisible": "staff",
+    "consentConfirmed": false,
+    "focalPoint": "center 40%"
+  },
+  {
+    "file": "/images/hospital/opd-examination.jpg",
+    "alt": "A doctor examining a patient's eye while two staff members assist",
+    "caption": "OPD Examination",
+    "category": "opd",
+    "peopleVisible": "patient",
+    "consentConfirmed": false,
+    "isPublished": false
+  }
+]

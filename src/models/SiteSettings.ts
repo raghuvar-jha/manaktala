@@ -28,7 +28,7 @@ const schema = new Schema(
     stats: [
       {
         _id: false,
-        value: { type: Number, required: true },
+        value: { type: Schema.Types.Mixed, required: true },
         suffix: String,
         label: requiredString,
         from: Number,

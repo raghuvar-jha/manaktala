@@ -4,6 +4,7 @@ import { z } from "zod";
 import { seedData } from "@/data";
 import { connectDb } from "@/lib/db";
 import type { Department as DepartmentKey } from "@/lib/department";
+import { canShowPhoto } from "@/lib/photos";
 import type { BookingOptions } from "@/lib/prefill";
 import {
   awardSchema,
@@ -11,7 +12,7 @@ import {
   doctorSchema,
   facilitySchema,
   faqSchema,
-  galleryItemSchema,
+  photoSchema,
   serviceSchema,
   siteSettingsSchema,
   testimonialSchema,
@@ -20,7 +21,7 @@ import {
   type Doctor,
   type Facility,
   type Faq,
-  type GalleryItem,
+  type Photo,
   type Service,
   type SiteSettings,
   type Testimonial,
@@ -31,7 +32,7 @@ import {
   DoctorModel,
   FacilityModel,
   FaqModel,
-  GalleryItemModel,
+  PhotoModel,
   ServiceModel,
   SiteSettingsModel,
   TestimonialModel,
@@ -60,11 +61,15 @@ async function find<T extends z.ZodType>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- any content model
   model: Model<any>,
   schema: T,
-  { where = {}, ref }: { where?: object; ref?: string } = {},
+  {
+    where = {},
+    ref,
+    includeUnpublished = false,
+  }: { where?: object; ref?: string; includeUnpublished?: boolean } = {},
 ): Promise<z.infer<T>[]> {
   await connectDb();
   const query = model
-    .find({ ...where, isPublished: true })
+    .find(includeUnpublished ? where : { ...where, isPublished: true })
     .sort({ order: 1, createdAt: 1 });
   if (ref) query.populate(ref, "slug");
   const docs: Record<string, unknown>[] = await query.lean();
@@ -174,13 +179,23 @@ async function getAllFaqs(): Promise<Faq[]> {
   return find(FaqModel, faqSchema, { where: reviewed });
 }
 
-/** Empty until the hospital sends photos; there is no seed file. */
-export async function getGallery(): Promise<GalleryItem[]> {
+/** Never includes a patient photo without confirmed consent. */
+async function getAllPhotos(): Promise<Photo[]> {
   "use cache";
   cacheLife("hours");
-  cacheTag("gallery");
-  if (!usesDb()) return [];
-  return find(GalleryItemModel, galleryItemSchema);
+  cacheTag("photos");
+  const photos = usesDb()
+    ? await find(PhotoModel, photoSchema, {
+        where: {
+          $or: [
+            { peopleVisible: { $ne: "patient" } },
+            { consentConfirmed: true },
+          ],
+        },
+        includeUnpublished: true,
+      })
+    : seedData.photos;
+  return photos.filter(canShowPhoto);
 }
 
 /* ------------------------- Filters over cached lists ----------------------- */
@@ -245,6 +260,24 @@ export async function getFaqs(department?: Faq["department"]): Promise<Faq[]> {
   return department
     ? faqs.filter((faq) => faq.department === department)
     : faqs;
+}
+
+/**
+ * Photos from CONTENT.md §13. `publicOnly: false` adds unpublished ones for the
+ * admin area, but still no patient photo without consent.
+ */
+export async function getPhotos({
+  category,
+  publicOnly = true,
+}: {
+  category?: Photo["category"];
+  publicOnly?: boolean;
+} = {}): Promise<Photo[]> {
+  return (await getAllPhotos()).filter(
+    (photo) =>
+      (!publicOnly || photo.isPublished) &&
+      (!category || photo.category === category),
+  );
 }
 
 /** Just what the booking form needs: names and slugs, nothing else. */

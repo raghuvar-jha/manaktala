@@ -2,7 +2,9 @@
 
 /** Today in Meerut as YYYY-MM-DD, wherever the server runs. */
 export const todayInIndia = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format();
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
+    new Date(), // explicit, so tests can mock the clock
+  );
 
 export const BOOKING_WINDOW_DAYS = 60;
 

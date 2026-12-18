@@ -1,39 +1,58 @@
 import type { ReactNode } from "react";
-import { Baby, Hospital } from "lucide-react";
+import { Baby, BadgeCheck } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { IconTile } from "@/components/ui/IconTile";
 import { cn } from "@/lib/cn";
 
-const tile =
-  "size-8 rounded-input lg:size-11 lg:rounded-button [&>svg]:size-[18px] lg:[&>svg]:size-[21px]";
+const tile = "size-11 rounded-button [&>svg]:size-[22px]";
 
-/** Place inside a relative container, over the illustration. */
+/**
+ * Place inside a relative container, over the hero photo. Below lg only the
+ * NABH card shows, as a pill.
+ */
 export function FloatingCards() {
   return (
     <>
       <FloatingCard
         title="Dr. Karan Bhatia"
-        text="Eye OPD Mon–Sat"
-        className="-top-4 -left-2 lg:top-[8%] lg:-left-5 xl:-left-12"
+        text={
+          <>
+            <span
+              aria-hidden
+              className="mr-2 ml-1 inline-block size-2 rounded-full bg-green ring-4 ring-green/15"
+            />
+            Eye OPD · Mon–Sat
+          </>
+        }
+        className="-top-6 -left-5 hidden lg:block xl:top-[46px] xl:-left-[50px]"
       >
         <Avatar
           name="Dr. Karan Bhatia"
           department="eye"
-          className="size-8 text-xs lg:size-11 lg:text-sm"
+          className="size-11 text-sm"
         />
       </FloatingCard>
+
+      <div
+        data-hero="card"
+        className="absolute top-3 right-3 flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 font-heading text-[13px] font-bold text-navy-900 shadow-float lg:hidden"
+      >
+        <BadgeCheck aria-hidden className="size-4 text-nabh" />
+        NABH Accredited
+      </div>
       <FloatingCard
-        title="Since 2000"
-        text="25+ years of care"
-        className="top-[38%] -right-2 lg:-right-6"
+        title="NABH Accredited"
+        text="Quality & patient safety"
+        className="top-[210px] -right-6 hidden lg:block"
         floatClassName="[animation-delay:-2s]"
       >
-        <IconTile icon={Hospital} className={tile} />
+        <IconTile icon={BadgeCheck} tone="nabh" className={tile} />
       </FloatingCard>
+
       <FloatingCard
         title="Safe & gentle deliveries"
         text="Prenatal to postnatal care"
-        className="-bottom-4 -left-2 lg:bottom-[21%] lg:-left-5 xl:-left-8"
+        className="-right-6 -bottom-10 hidden lg:block xl:bottom-24"
         floatClassName="[animation-delay:-4s]"
       >
         <IconTile icon={Baby} tone="maternity" className={tile} />
@@ -44,7 +63,7 @@ export function FloatingCards() {
 
 type FloatingCardProps = {
   title: string;
-  text: string;
+  text: ReactNode;
   className: string;
   floatClassName?: string;
   children: ReactNode;
@@ -62,16 +81,16 @@ function FloatingCard({
     <div data-hero="card" className={cn("absolute", className)}>
       <div
         className={cn(
-          "flex items-center gap-2 rounded-tile bg-white py-2 pr-3 pl-2 shadow-float motion-safe:animate-float lg:gap-3 lg:rounded-card lg:p-3.5 lg:pr-4",
+          "flex items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-float motion-safe:animate-float",
           floatClassName,
         )}
       >
         {children}
         <div className="leading-snug whitespace-nowrap">
-          <p className="font-heading text-[13px] font-bold text-navy-900 lg:text-[15.5px]">
+          <p className="font-heading text-[15px] font-bold text-navy-900">
             {title}
           </p>
-          <p className="text-[11.5px] text-muted lg:text-[13px]">{text}</p>
+          <p className="text-[12.5px] text-muted">{text}</p>
         </div>
       </div>
     </div>

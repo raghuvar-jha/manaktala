@@ -106,6 +106,7 @@ async function main() {
     ["name", "quote"],
     seedData.testimonials,
   );
+  await putAll(models.PhotoModel, ["file"], seedData.photos);
   await putAll(models.FaqModel, ["question"], seedData.faqs);
   await putAll(
     models.SiteSettingsModel,

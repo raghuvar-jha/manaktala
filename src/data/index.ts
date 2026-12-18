@@ -5,6 +5,7 @@ import {
   doctorSchema,
   facilitySchema,
   faqSchema,
+  photoSchema,
   serviceSchema,
   siteSettingsSchema,
   testimonialSchema,
@@ -14,6 +15,7 @@ import departments from "./departments.json";
 import doctors from "./doctors.json";
 import facilities from "./facilities.json";
 import faqs from "./faqs.json";
+import photos from "./photos.json";
 import services from "./services.json";
 import settings from "./settings.json";
 import testimonials from "./testimonials.json";
@@ -34,5 +36,6 @@ export const seedData = {
   awards: list(awardSchema, awards),
   testimonials: list(testimonialSchema, testimonials),
   faqs: list(faqSchema, faqs),
+  photos: list(photoSchema, photos),
   settings: siteSettingsSchema.strict().parse(settings),
 };

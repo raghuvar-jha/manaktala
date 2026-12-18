@@ -20,10 +20,22 @@ test.each([
     "awards",
     seedData.awards.map((d) => new models.AwardModel({ ...d, recipient: id })),
   ],
+  ["photos", seedData.photos.map((d) => new models.PhotoModel(d))],
   ["settings", [new models.SiteSettingsModel(seedData.settings)]],
 ])("seed %s pass Mongoose validation", (_, docs) => {
   expect(docs.length).toBeGreaterThan(0);
   for (const doc of docs) expect(doc.validateSync()).toBeUndefined();
+});
+
+test("saving a patient photo without consent unpublishes it", async () => {
+  const patient = seedData.photos.find((p) => p.peopleVisible === "patient");
+  const photo = new models.PhotoModel({ ...patient, isPublished: true });
+  await photo.validate();
+  expect(photo.isPublished).toBe(false);
+
+  photo.set({ consentConfirmed: true, isPublished: true });
+  await photo.validate();
+  expect(photo.isPublished).toBe(true);
 });
 
 test("an appointment needs consent and starts as new", () => {

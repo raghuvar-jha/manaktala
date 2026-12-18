@@ -328,12 +328,12 @@ export default function DevUiPage() {
 
       <Demo title="StatsBand">
         <StatsBand
-          title="Caring for Meerut for over 25 years"
+          title="Caring for Meerut since 2000"
           stats={[
             { value: 2000, from: 1980, label: "Year established" },
             { value: 25, suffix: "+", label: "Years of service" },
             { value: 4, label: "Specialist doctors" },
-            { value: 14, suffix: "+", label: "Eye & maternity services" },
+            { value: "NABH", label: "Accredited centre" },
           ]}
         />
       </Demo>

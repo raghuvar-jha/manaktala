@@ -1,6 +1,6 @@
 # CONTENT.md — Real Content (source of truth for copy & seed data)
 
-Source: https://manaktalahospital.in (homepage, read 8 Dec 2026), plus Dr. Karan Bhatia's own site https://drkaranbhatia.com for his personal stats and awards.
+Sources: https://manaktalahospital.in (homepage, read 8 Dec 2026); the hospital's photo document **Hospital_Pics_reduced.pdf** (received 19 Dec 2026), which settles the name, address and NABH status and provides all real photos (see §13); Dr. Karan Bhatia's site https://drkaranbhatia.com for his personal stats and awards.
 The site's inner pages (/team/, /about-us/, /maternity, /awards/, /faqs-feedback/, /happy-patients/) could not be read automatically. **Open them in a browser and copy anything extra into this file.**
 
 Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site) · **❌ NOT ON SITE** (must come from the hospital; never invent)
@@ -8,7 +8,8 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 ## 1. Hospital
 | Field | Value | Status |
 |---|---|---|
-| Name | Manaktala Eye & Maternity Home | ✅ (design uses "Hospital" in the logo subtitle: ⚠ confirm the preferred name) |
+| Name | Manaktala Eye & Maternity Home | ✅ confirmed by the hospital's photo document. Use "Home", not "Hospital" |
+| Accreditation | **NABH Accredited Centre** | ✅ hospital document. Show prominently (hero, stats, footer). ⚠ get the certificate number, validity date and NABH logo usage permission |
 | Type | Eye (ophthalmology) and gynae-obstetric (maternity) centre | ✅ |
 | Established | 2000 | ✅ |
 | Founders | Dr. Anil Manaktala (Founder), Dr. Neelam Manaktala (Co-founder) | ✅ |
@@ -20,8 +21,8 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 |---|---|---|
 | Phone | +91 94560 40399 | ✅ |
 | Email | info@manaktalahospital.in **or** manaktalahospital@gmail.com | ⚠ the site shows both; pick one primary |
-| Address | 110 Arya Nagar, Kanker Khera, Meerut, Uttar Pradesh 250001 | ✅ header + map link |
-| Alt. address | Tulsi Colony, Arya Nagar, Meerut, UP 250001 | ⚠ footer only; confirm, or show as a landmark ("near Tulsi Colony") |
+| Address | **110 Arya Nagar, Sardhana Road, Kanker Khera, Meerut – 250001, UP** | ✅ confirmed by the hospital document. Use this everywhere |
+| Old alt. address | Tulsi Colony, Arya Nagar | Drop it (old footer only) |
 | WhatsApp | — | ❌ confirm if +91 94560 40399 is on WhatsApp |
 | Google Maps link | — | ❌ get the share link of the Google Business Profile |
 
@@ -47,8 +48,7 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 | Dr. Karan Bhatia | Ophthalmology | Senior eye surgeon | ✅ |
 | Dr. Ruchita Manaktala Bhatia | Ophthalmology | Ophthalmologist | ✅ |
 
-- Photos: ✅ cut from a group photo supplied on 9 Dec 2026 (left to right: Dr. Karan, Dr. Anil, Dr. Neelam, Dr. Ruchita), now in `public/doctors/`. The source was a small screenshot (each face ~50 px), lightly sharpened with Real-ESRGAN blended 35% with the original; stronger upscaling distorted faces, so it was not used. Ask for the original photo or individual portraits for sharper images.
-- Qualifications, experience and memberships for all four: ❌ **not on the homepage**. Check /team/ in a browser; otherwise request a CV and portrait from each doctor.
+- Qualifications, experience, memberships and photos for all four: ❌ **not on the homepage**. Check /team/ in a browser; otherwise request a CV and portrait from each doctor.
 - Dr. Karan Bhatia (from drkaranbhatia.com ✅): super-specialist in premium cataract surgery, corneal diseases and corneal transplantation; 15+ years' experience; 45,000+ eye surgeries; 30,000+ cataract surgeries; 1,500+ corneal transplants. **These are his personal figures. Show them on his profile and card only, never as hospital totals.**
 - Dr. Karan Bhatia's profile should link to https://drkaranbhatia.com.
 
@@ -79,12 +79,31 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 | `ivf-fertility` | IVF & Fertility | Site lists IVF specialists. ⚠ confirm in-house or by referral |
 | `neonatology` | Neonatology & Paediatrics | Site lists neonatologists and paediatricians. ⚠ confirm in-house or visiting |
 
-## 5. Facilities ✅
-- Ophthalmic surgical suite (operation theatre)
-- Labour and delivery room
-- Recuperation / postnatal room
-- Diagnostics named in services: OCT, fundus photography, visual fields, IOP measurement
-⚠ Photos of each: ❌ needed from the hospital.
+## 5. Facilities & equipment ✅ (from the hospital's photo document)
+
+### Patient areas
+Reception & Registration · OPD Waiting Areas (2) · OPD consultation rooms (OPD-1, OPD-2, OPD-3) · Refraction Room · Investigation Room · Operation Theatre (OT) · Private Ward · General Ward · Emergency Bed · Emergency Crash Cart · Pharmacy · Optical Shop · Sample Collection Area / Pathology Lab
+
+### Eye diagnostic & treatment equipment
+| Equipment | What it's for (patient-friendly) |
+|---|---|
+| Slit Lamp with Imaging System | Detailed eye examination, with photos/video recorded |
+| Auto-Refractometer, Auto-Keratometer, Lensometer | Quick, accurate measurement of glasses power and corneal curvature |
+| Rebound Tonometer (iCare ic100) | Eye pressure check without anaesthetic drops |
+| Indirect Ophthalmoscope, Retinoscope | Retina examination; glasses power in children |
+| OCT + Fundus Photo | Scans and photos of the retina and optic nerve |
+| IOL Master 700 (Optical Biometer) | Measures the eye to choose the right lens power for cataract surgery |
+| Corneal Topography + Aberrometry | Maps the cornea for keratoconus, LASIK and transplants |
+| Visual Fields Perimeter | Tests side vision, used in glaucoma |
+| A-Scan | Ultrasound eye-length measurement |
+| YAG Laser | Laser treatment done in the OPD |
+| Synoptophore | Squint and binocular vision assessment |
+| Operating microscope with surgery recording system | Cataract surgery and corneal transplantation, recorded on video |
+
+### Notes
+- The pathology collection area is branded **Dr Lal PathLabs** (third-party collection centre). ⚠ Confirm how to describe it ("Dr Lal PathLabs sample collection centre on site") and don't use their logo without permission.
+- No maternity photos were supplied (labour room, delivery suite, postnatal room). ⚠ Request them; until then the maternity department shows no facility photos.
+- Don't name equipment brands beyond what's listed above (e.g. the microscope brand visible in photos) unless the hospital confirms.
 
 ## 6. Stats (only verifiable numbers)
 | Value | Label | Status |
@@ -93,7 +112,7 @@ Legend: **✅ from site** · **⚠ VERIFY** (inconsistent or unclear on the site
 | 25+ | Years of service | ✅ (derived from 2000) |
 | 4 | Specialist doctors | ✅ |
 | 2 | Departments | ✅ |
-| 14+ | Eye & maternity services | ✅ (count of section 4 without squint/refraction) |
+| NABH | Accredited centre | ✅ hospital document |
 The old site has stat labels ("Experience", "Awards", "Corneal Transplants", "Eye Surgeries") **with no numbers**. Hospital-wide surgery counts: ❌ ask the hospital.
 
 ## 7. Awards
@@ -119,12 +138,54 @@ Other awards (Dr. Anil, Dr. Neelam, Dr. Ruchita, hospital): ❌ check /awards/ i
 - Maternity form has no visible fields
 
 ## 12. Assets needed from the hospital
-- [ ] Logo (SVG), or approval of the new wordmark
-- [ ] Building exterior photo (replaces the hero illustration later, optional)
-- [ ] Qualifications for all 4 doctors; full-resolution portraits (current ones are cut from a small group screenshot)
-- [ ] Photos: eye OT, labour room, recovery room, reception
+- [ ] Logo (SVG). The building sign shows an eye logo: get the original file
+- [x] Building exterior photo (received; see §13). ⚠ ask for the original high-resolution file, the PDF copy is only 541×407px
+- [ ] Individual portraits + qualifications for all 4 doctors (the team photo is received)
+- [x] Photos: OT, OPDs, wards, reception, equipment (received)
+- [ ] Maternity photos: labour room, delivery suite, postnatal room
+- [ ] Original full-resolution versions of all photos (the PDF copies are compressed)
+- [ ] Written consent from every patient and staff member whose face appears in a photo (see §13)
+- [ ] NABH certificate details and logo usage permission
 - [ ] Primary email, WhatsApp number, Google Maps link
 - [ ] Hospital-wide numbers (if they want them shown)
 - [ ] Any awards beyond Dr. Karan's
 - [ ] Consented patient reviews
 - [ ] Approval of privacy policy and disclaimer
+
+## 13. Photo library (from Hospital_Pics_reduced.pdf)
+All files are in `public/images/hospital/`. They were extracted from the PDF, so they're small (about 550–1000px). Replace them with the originals when the hospital sends them, keeping the same filenames.
+
+| File | Shows | Use on | People visible |
+|---|---|---|---|
+| building-exterior.jpg | Hospital building with sign | **Home hero**, Contact, About | none |
+| team-of-doctors.jpg | The 4 doctors together | Home doctors section, About, /doctors | doctors (OK) |
+| reception-registration.jpg | Reception desk | Facilities | staff ⚠ |
+| opd-waiting-area-1.jpg | Waiting area with patients | Gallery only after consent | **patients ⚠** |
+| opd-waiting-area-2.jpg | Empty waiting area | Facilities | none |
+| entrance.jpg | Entrance corridor with a patient | Gallery only after consent | **patient ⚠** |
+| opd-1.jpg / opd-2.jpg / opd-3.jpg | OPD rooms | Facilities, Eye Care | opd-2: a doctor |
+| slit-lamp-imaging.jpg | Slit lamp exam in progress | Diagnostics | **patient ⚠** + doctor |
+| auto-refractometer-keratometer.jpg | Auto-refractometer in use | Diagnostics | **patient (back) ⚠** + staff |
+| refraction-room.jpg | Refraction room | Facilities | staff ⚠ |
+| rebound-tonometer.jpg | Manufacturer product image (iCare ic100) | Don't use as a photo; list as text | — |
+| indirect-ophthalmoscope-retinoscope.jpg | Manufacturer product images | Don't use as a photo; list as text | — |
+| optical-shop.jpg | Optical shop | Facilities | staff ⚠ (brand poster in frame) |
+| oct-fundus-photo.jpg | OCT / fundus camera | Diagnostics | none |
+| iol-master-700.jpg | IOL Master 700 | Diagnostics, Cataract page | none |
+| corneal-topography-aberrometry.jpg | Topographer | Diagnostics, Keratoconus/LASIK pages | none |
+| visual-field-perimeter.jpg | Perimeter | Diagnostics, Glaucoma page | none |
+| synoptophore.jpg | Synoptophore | Diagnostics, Squint page | none |
+| investigation-room.jpg | Investigation room | Facilities | none |
+| a-scan.jpg | A-scan unit | Diagnostics | none |
+| yag-laser.jpg | YAG laser | Diagnostics | a doctor |
+| emergency-crash-cart.jpg / emergency-bed.jpg | Emergency set-up | Facilities | none |
+| private-ward.jpg / general-ward.jpg | Wards | Facilities, Maternity (as recovery rooms only if confirmed) | none |
+| operation-theatre.jpg | OT during surgery | Surgical care section | surgeons; patient covered |
+| cataract-surgery.jpg | Surgeon + live microscope view | Surgical care, Cataract page | surgeon (from behind) |
+| corneal-transplant-surgery.jpg | Corneal transplant on screen | Surgical care, Cornea page | surgeon |
+| surgery-recording-system.jpg | Camera on the microscope | Surgical care | none |
+| pharmacy.jpg | Pharmacy counter | Facilities | staff ⚠ |
+| sample-collection-pathology.jpg | Dr Lal PathLabs collection area | Facilities | staff (partly) ⚠ |
+| opd-examination.jpg | Doctor examining a patient with staff | Gallery only after consent | **patient ⚠** + doctors |
+
+**Rule:** photos marked **patient ⚠** stay out of the public site until the hospital confirms written consent, or the face is blurred. Photos with staff (⚠) need the staff member's OK. Don't use any photo to say who a specific doctor is unless the hospital confirms who is in it.

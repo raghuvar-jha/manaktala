@@ -9,6 +9,7 @@ const tones = {
   "maternity-solid": accents.maternity.tileSolid,
   glass: "bg-white/15 text-white",
   award: "bg-award-bg text-award",
+  nabh: "bg-nabh-bg text-nabh",
 };
 
 const sizes = {

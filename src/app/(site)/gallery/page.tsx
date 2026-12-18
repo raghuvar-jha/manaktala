@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { DevNote } from "@/components/ui/DraftNotice";
 import { crumbsTo, PageHeader } from "@/components/ui/PageHeader";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { getGallery } from "@/lib/queries";
+import { getPhotos } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Photo Gallery",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const crumbs = crumbsTo("Gallery", "/gallery");
 
 export default async function GalleryPage() {
-  const photos = await getGallery();
+  const photos = await getPhotos();
   return (
     <>
       <JsonLd graph={[breadcrumbJsonLd(crumbs)]} />
@@ -31,11 +31,15 @@ export default async function GalleryPage() {
       <div className="container-page section-y">
         {photos.length > 0 ? (
           <GalleryGrid
-            photos={photos.map(({ imageUrl, alt, category }) => ({
-              imageUrl,
-              alt,
-              category,
-            }))}
+            photos={photos.map(
+              ({ file, alt, caption, category, focalPoint }) => ({
+                file,
+                alt,
+                caption,
+                category,
+                focalPoint,
+              }),
+            )}
           />
         ) : (
           <div className="mx-auto max-w-[560px] text-center">

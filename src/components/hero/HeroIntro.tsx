@@ -34,11 +34,11 @@ export function HeroIntro({
           )
           .fromTo(
             select("[data-hero=panel]"),
-            { scale: 0.97, opacity: 0 },
-            { scale: 1, opacity: 1, clearProps },
+            { scale: 1.04, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 1.2, clearProps },
             0.15,
           )
-          // The booking bar rises 0.2s after the illustration.
+          // The booking bar rises 0.2s after the photo.
           .fromTo(
             select("[data-hero=bar]"),
             { y: 24, opacity: 0 },

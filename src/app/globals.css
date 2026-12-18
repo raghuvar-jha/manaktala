@@ -23,6 +23,8 @@
   --color-rose-100: #f8d3dd;
   --color-rose-50: #fdebf0;
   --color-green: #16a34a;
+  --color-nabh: #147a3a; /* #15803d is 4.49:1 on nabh-bg, just under AA */
+  --color-nabh-bg: #e7f6ec;
   --color-award: #c98a00;
   --color-award-bg: #fff7e0;
   --color-ink: #1e293b;
@@ -70,23 +72,6 @@
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.06em;
   --text-label--font-weight: 600;
-}
-
-/* Colours used only by the hero illustration. Static: SVG gradients read them. */
-@theme static {
-  --color-scene-sky-top: #4b8df0;
-  --color-scene-sky-bottom: #bcd7fd;
-  --color-scene-wall-shade: #e6edf6;
-  --color-scene-glass-light: #c9dfff;
-  --color-scene-glass-dark: #6a9ae8;
-  --color-scene-window-light: #9ec1f9;
-  --color-scene-window-dark: #5a8ad8;
-  --color-scene-leaf: #4e9a6b;
-  --color-scene-leaf-light: #5caf79;
-  --color-scene-trunk: #3f6c4f;
-  --color-scene-pavement: #c6d5e7;
-  --color-scene-road: #e7eef8;
-  --color-scene-path: #d5e2f2;
 }
 
 @theme {
@@ -198,6 +183,11 @@
   @variant md {
     --gutter: --spacing(8);
   }
+}
+
+/* One light treatment for every hospital photo (docs/DESIGN.md §6b) */
+@utility photo-tone {
+  filter: saturate(1.05) contrast(1.03);
 }
 
 @utility section-y {

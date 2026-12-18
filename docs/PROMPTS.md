@@ -64,14 +64,27 @@ List every ⚠/❌ item you skipped.
 
 ## Home page
 
-### P6 — Hero
+### P6 — Hero with the real photo
 ```
-Attach docs/reference/home-hero.jpg. Port the hospital building SVG from
-docs/reference/home-prototype.html into components/hero/HospitalIllustration.tsx (inline
-SVG, role="img", aria-label). Build the Hero per DESIGN.md §6–7: tag, H1 with coloured
-department words, lead, Book + Find a Doctor buttons, doctor avatar row, illustration panel
-with the 3 floating cards (text exactly as in DESIGN.md §6). Mobile: text → illustration
-(4:3) → full-width CTAs. Add the hero GSAP intro and gentle CSS float on the cards.
+Attach docs/reference/home-hero.jpg. Build the Hero per DESIGN.md §6–7 using the REAL photo
+public/images/hospital/building-exterior.jpg (no SVG illustration, no AI or stock images).
+- next/image with priority, fill inside a rounded 32px panel, object-position 40% 35%,
+  bottom navy gradient with the address "110 Arya Nagar, Sardhana Road / Kanker Khera, Meerut"
+- above the H1: green "NABH Accredited Centre" pill + blue "Trusted in Meerut since 2000" pill
+- floating cards exactly as DESIGN.md §6 (Dr. Karan Bhatia / NABH Accredited / Safe & gentle deliveries)
+- mobile: text → photo 4:3 → full-width CTAs; only the NABH card shows, as a pill on the photo
+Add the hero GSAP intro (photo scale 1.04 → 1, cards stagger in). Check 360/375/768/1440.
+```
+
+### P6b — Photo library
+```
+Read CONTENT.md §13 and SPEC.md §4 (Photo model). Create src/data/photos.json with one entry
+per file in public/images/hospital/: file, alt (descriptive, from §13), caption, category,
+peopleVisible, consentConfirmed: false, focalPoint. Exclude rebound-tonometer.jpg and
+indirect-ophthalmoscope-retinoscope.jpg (manufacturer images). Add the Photo model, seed it,
+and a getPhotos({ category, publicOnly }) query that never returns patient photos without
+consent. Build components/media/PhotoCard (image + title + one-line caption, fixed aspect
+ratio, lazy) and PhotoGrid.
 ```
 
 ### P7 — Booking bar & quick actions
@@ -83,13 +96,21 @@ submit for now. Then QuickActions (4 cards; 2×2 on mobile) per DESIGN.md §5 an
 
 ### P8 — Remaining home sections
 ```
-Attach docs/reference/home-full.jpg. Build, using lib/queries: Departments (two panels with
-service chips, lead doctor and View Department), StatsBand (CountUp), DoctorsGrid (4 cards;
-snap carousel on mobile; Dr. Karan's card shows his personal stats), WhyFacilities (collage +
-4 features; tiles use photos if imageUrl exists, otherwise the gradient tiles from the
-prototype), AwardsAndFeedback (switches to testimonials automatically when 3+ consented
-ones are published), VisitUs (OPD table, lazy Google Map embed), CtaBand.
-Wrap in <Reveal>. Compare with the reference at desktop and list differences.
+Attach docs/reference/home-full.jpg and use docs/reference/home-prototype.html for exact
+markup. Build, using lib/queries and the Photo library:
+- Departments (two panels with service chips, lead doctor, View Department)
+- StatsBand: 2000 · 25+ · 4 · NABH (CountUp on numbers)
+- TeamBanner: team-of-doctors.jpg left, navy panel right ("Two generations of specialists")
+- DoctorsGrid: 4 cards (gradient silhouettes until portraits arrive; Dr. Karan's card shows his
+  personal stats); snap carousel on mobile
+- Diagnostics: 8 equipment PhotoCards (IOL Master 700, OCT & Fundus Photo, Corneal Topography,
+  Visual Field Perimeter, YAG Laser, Slit Lamp with Imaging [use opd-2.jpg], A-Scan,
+  Synoptophore) + "Also available" chips
+- SurgicalCare: navy section, OT photo tall left, Cataract Surgery, Corneal Transplantation,
+  Surgery Recording System
+- Facilities: 12 PhotoCards per DESIGN.md §7 row 11 (6 + "View all" on mobile)
+- AwardsAndFeedback, VisitUs (building photo + OPD table + lazy map), CtaBand
+Wrap in <Reveal>. Compare with the reference and list differences.
 ```
 
 ### P9 — Assemble + metadata
@@ -128,7 +149,7 @@ Breadcrumbs, related services, department doctors, Book pre-filled.
 Build /doctors (cards with id anchors Dr-Anil, Dr-Neelam, Dr-Karan, Dr-Ruchita for old
 links), /doctors/[slug] (show qualifications only if present; Dr. Karan links to
 drkaranbhatia.com), /about (est. 2000, founders, mission from CONTENT.md), /facilities,
-/gallery (lightbox), /awards, /faqs (department filter + FeedbackForm → /api/feedback; hide
+/gallery (all published photos, category filter, lightbox with captions), /awards, /faqs (department filter + FeedbackForm → /api/feedback; hide
 the FAQ list if empty), /contact, /privacy-policy and /disclaimer ("Pending hospital
 approval"), not-found, error.
 ```
@@ -157,7 +178,7 @@ only with consentOnFile), SiteSettings. revalidatePath after changes.
 ## QA
 
 ### P16 — QA pass
-``` 
+```
 QA against SPEC.md §8–11 and DESIGN.md §10–11: every page at 360/375/414/768/1024/1440,
 keyboard, contrast, alt text, reduced motion, Lighthouse mobile, broken links, JSON-LD,
 redirects. Grep for TODO(content), ⚠ and needsReview and produce a table of what the
@@ -172,3 +193,5 @@ hospital still needs to provide. Remove /dev/ui.
 - **New content arrived:** "I've added new facts to docs/CONTENT.md §X. Update the seed JSON, re-run seed, and show which pages changed."
 - **Content audit:** "List every ⚠ VERIFY and ❌ in CONTENT.md and every TODO(content) in code as a checklist for the hospital."
 - **Service copy draft:** "Draft patient-friendly copy for {service} using only CONTENT.md facts plus general, widely accepted information. No guarantees or numbers. Mark it DRAFT — needs doctor review and set needsReview: true."
+- **New photos arrived:** "I've added new photos to public/images/hospital/. Add them to photos.json with alt, caption, category and peopleVisible, re-seed, and tell me where each one appears."
+- **Originals arrived:** "The hospital sent full-resolution originals with the same filenames. Replace the files in public/images/hospital/, check focal points still work, and report the new hero LCP size."

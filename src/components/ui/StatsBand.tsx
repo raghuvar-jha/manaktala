@@ -4,7 +4,12 @@ import { cn } from "@/lib/cn";
 type StatsBandProps = {
   title: string;
   text?: string;
-  stats: { value: number; from?: number; suffix?: string; label: string }[];
+  stats: {
+    value: number | string;
+    from?: number;
+    suffix?: string;
+    label: string;
+  }[];
   className?: string;
 };
 
@@ -28,7 +33,11 @@ export function StatsBand({ title, text, stats, className }: StatsBandProps) {
           >
             <dt className="mt-1 text-sm text-white/70">{label}</dt>
             <dd className="font-heading text-stat">
-              <CountUp value={value} from={from} />
+              {typeof value === "number" ? (
+                <CountUp value={value} from={from} />
+              ) : (
+                value
+              )}
               {suffix && <span className="text-blue-300">{suffix}</span>}
             </dd>
           </div>

@@ -10,6 +10,8 @@ type SectionHeadingProps = {
   lead?: string;
   align?: "center" | "left";
   department?: Department;
+  /** On a navy section */
+  onDark?: boolean;
   className?: string;
 };
 
@@ -20,6 +22,7 @@ export function SectionHeading({
   lead,
   align = "center",
   department,
+  onDark = false,
   className,
 }: SectionHeadingProps) {
   return (
@@ -29,11 +32,24 @@ export function SectionHeading({
         className,
       )}
     >
-      <Tag icon={icon} department={department}>
+      <Tag
+        icon={icon}
+        department={department}
+        className={cn(onDark && "bg-white/10 text-blue-100")}
+      >
         {tag}
       </Tag>
-      <h2 className="mt-5">{title}</h2>
-      {lead && <p className="mt-3 text-muted md:text-[16.5px]">{lead}</p>}
+      <h2 className={cn("mt-5", onDark && "text-white")}>{title}</h2>
+      {lead && (
+        <p
+          className={cn(
+            "mt-3 md:text-[16.5px]",
+            onDark ? "text-white/70" : "text-muted",
+          )}
+        >
+          {lead}
+        </p>
+      )}
     </div>
   );
 }

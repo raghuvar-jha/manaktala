@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NabhBadge } from "@/components/hero/NabhBadge";
 import { formatHours, fullAddress, telHref } from "@/lib/contact";
 import { footerNav } from "@/lib/nav";
 import { getSettings } from "@/lib/queries";
@@ -20,6 +21,7 @@ export async function Footer() {
             Family-run eye and maternity hospital in Meerut, caring for patients
             since 2000.
           </p>
+          <NabhBadge className="mt-5" />
         </div>
 
         {footerNav.map(({ label, links }) => (
