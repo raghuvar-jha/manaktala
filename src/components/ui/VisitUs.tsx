@@ -27,7 +27,7 @@ type VisitUsProps = {
 };
 
 const textLink =
-  "inline-flex min-h-12 items-center break-all hover:text-blue-600 md:min-h-0";
+  "inline-flex min-h-12 items-center break-all hover:text-blue-600 lg:min-h-0";
 
 export function VisitUs({
   title,

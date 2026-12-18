@@ -13,9 +13,9 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 
 ## Phase 1 — Design system & layout (Days 2–3)
 - [x] Tokens, fonts (DESIGN.md §2–4)
-- [ ] UI primitives + department accent prop (DESIGN.md §5)
+- [x] UI primitives + department accent prop (DESIGN.md §5)
 - [ ] TopBar, Header, MobileNav, Footer, MobileCtaBar
-- [ ] `/dev/ui` playground
+- [x] `/dev/ui` playground
 - [ ] GSAP helpers: Reveal, CountUp
 
 ## Phase 2 — Data (Days 4–5)
