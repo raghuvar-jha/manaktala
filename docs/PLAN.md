@@ -12,7 +12,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [ ] Send the hospital the "Assets needed" list (CONTENT.md §12) and the open questions below
 
 ## Phase 1 — Design system & layout (Days 2–3)
-- [ ] Tokens, fonts (DESIGN.md §2–4)
+- [x] Tokens, fonts (DESIGN.md §2–4)
 - [ ] UI primitives + department accent prop (DESIGN.md §5)
 - [ ] TopBar, Header, MobileNav, Footer, MobileCtaBar
 - [ ] `/dev/ui` playground
