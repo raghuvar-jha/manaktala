@@ -39,10 +39,11 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Motion; compare with `home-full.jpg` at all widths
 
 ## Phase 4 — Appointments (Days 9–10)
-- [ ] AppointmentForm variants: bar, sheet (mobile), page
-- [ ] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
-- [ ] Success/error states, analytics
-- [ ] Pre-fill from doctor / service / department links
+- [x] AppointmentForm variants: bar, sheet (mobile), page
+- [x] `POST /api/appointments` (Zod, honeypot, rate limit, save, email without maternity message text)
+- [x] Success/error states, analytics
+- [x] Pre-fill from doctor / service / department links
+- [ ] Send one real request end to end once `MONGODB_URI`, `RESEND_API_KEY` and `APPOINTMENT_NOTIFY_EMAIL` are set (until then the API answers 503 and the form shows the phone number)
 
 ## Phase 5 — Inner pages (Days 11–14)
 - [ ] `/eye-care`, `/maternity` department pages

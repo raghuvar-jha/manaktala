@@ -428,11 +428,14 @@ export function AppointmentForm({
           <span>
             I agree that the hospital may store these details and call me about
             this request, as set out in the{" "}
+            {/* New tab: keeps what's typed, and the sheet would cover the page. */}
             <Link
               href="/privacy-policy"
+              target="_blank"
               className="font-semibold text-blue-600 underline"
             >
               privacy policy
+              <span className="sr-only"> (opens in a new tab)</span>
             </Link>
             .
           </span>
