@@ -46,8 +46,8 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [ ] Send one real request end to end once `MONGODB_URI`, `RESEND_API_KEY` and `APPOINTMENT_NOTIFY_EMAIL` are set (until then the API answers 503 and the form shows the phone number)
 
 ## Phase 5 — Inner pages (Days 11–14)
-- [ ] `/eye-care`, `/maternity` department pages
-- [ ] `/eye-care/[slug]`, `/maternity/[slug]` service pages
+- [x] `/eye-care`, `/maternity` department pages
+- [x] `/eye-care/[slug]`, `/maternity/[slug]` service pages ("who it's for" and "what to expect" wait for doctor-approved copy)
 - [ ] `/doctors`, `/doctors/[slug]` (with old `/team/` anchor ids)
 - [ ] `/about`, `/facilities`, `/gallery`, `/awards`, `/faqs` (+ feedback API), `/contact`
 - [ ] `/privacy-policy`, `/disclaimer`, not-found, error
